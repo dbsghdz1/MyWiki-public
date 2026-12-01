@@ -222,6 +222,7 @@ iOS에서 TypeScript·React로 옮겨가며 만드는 **주력 프로젝트**다
 
 ## 배운 것
 
+- [useEffect와 StrictMode](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/React/useEffect%EC%99%80%20StrictMode.md): 의존성은 고르는 칸이 아니라 Effect가 읽는 값을 적는 칸이다. 배열과 객체는 상자를 비교해서 `[tickers]`, `[markets]` 둘 다 소켓 재연결을 일으켰고, 정렬한 문자열로 풀었다 (`e771a0c`, 2026-12-01)
 - [Feature-Sliced Design](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/React/Feature-Sliced%20Design.md) — 계층·슬라이스·세그먼트, `index.ts` public API, Next.js 루트 `app/`(URL·예약 파일)과 `src/`(제품 구현)의 경계, `app/api`와 `src/**/api`의 차이
 - [JavaScript 모듈 시스템](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/%EC%96%B8%EC%96%B4/JavaScript%20%EB%AA%A8%EB%93%88%20%EC%8B%9C%EC%8A%A4%ED%85%9C.md) — `export { default as X } from` 재수출, JS 모듈엔 접근제어자가 없어 슬라이스 경계는 언어가 아니라 린터가 지킨다
 - [컴퓨터의 수 표현](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/CS/%EC%BB%B4%ED%93%A8%ED%84%B0%EA%B5%AC%EC%A1%B0/%EC%BB%B4%ED%93%A8%ED%84%B0%EC%9D%98%20%EC%88%98%20%ED%91%9C%ED%98%84.md) — 이진법에서 십진 소수는 무한소수라 float은 돈에 못 쓴다. 단위를 쪼개 정수로 다루고(고정소수점), 스케일링은 문자열로 한다

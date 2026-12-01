@@ -4,10 +4,11 @@ area: JS
 audience: me
 status: active
 created: 2026-09-23
-updated: 2026-09-23
+updated: 2026-12-01
 aliases: [useEffect, StrictMode, cleanup]
 projects:
   - "약국맵"
+  - "MyCryptoDiary"
 ---
 
 # useEffect와 StrictMode
@@ -55,3 +56,12 @@ useEffect(() => {
 - 근거: `pharmacy-map` 커밋 `238d87f`
 
 - 이 노트는 2026-09-23 [React 컴포넌트와 JSX](React%20%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8%EC%99%80%20JSX.md)가 150줄을 넘어 useEffect·StrictMode 절과 09-09 기록을 떼어 만들었다.
+
+### 2026-12-01 — 실시간 마켓 목록: 의존성 때문에 소켓이 계속 다시 연결됐다
+
+- **의존성은 고르는 칸이 아니다.** Effect 안에서 읽는 props와 state를 빠짐없이 적는 칸이다. Effect가 너무 자주 돌면 배열을 고치는 게 아니라 Effect가 그 값을 안 읽게 고친다. [공식 문서 「Effect로 동기화하기」 2단계](https://ko.react.dev/learn/synchronizing-with-effects)를 같이 읽었다.
+- **React는 `Object.is`로 비교한다.** 문자열과 숫자는 값을, 배열과 객체와 함수는 같은 상자인지(참조)를 본다. Swift로 치면 `struct`의 `==`와 `class`의 `===`.
+- 처음엔 `codes: Object.keys(tickers)`, 의존성 `[tickers]`였다. 메시지마다 `{ ...prev }`로 새 상자를 만드니 키 302개가 같아도 「바뀌었다」가 되어, SNAPSHOT 하나 받고 끊기고 다시 연결했다. Network 탭 Socket 필터에서 `v1`이 계속 쌓이는 걸 봤다.
+- `[markets]`로 바꾸자 코인을 클릭할 때만 재연결됐다. 서버 컴포넌트 `ExchangePage`가 주소가 바뀔 때마다 다시 실행돼 `markets`를 새 배열로 내려주기 때문이다. 이름을 쉼표로 이은 문자열로 바꿨는데도 재연결이 남았고, 원인은 거래대금 순 정렬이 몇 초마다 바뀌는 것이었다. `toSorted()`로 이름순을 고정한 문자열을 의존성으로 둬서 풀었다 (`e771a0c`).
+- `onmessage`는 Effect가 돌 때 한 번 만들어지므로 그 안의 `tickers`는 첫 값에 묶인다(오래된 클로저). 그래서 `setTickers((prev) => ...)`로 React가 넣어 주는 최신 값을 쓴다.
+- 확인 질문에서 흔들린 곳: `useEffect(fn, [])`가 「마운트 때 한 번」이라는 것, 내용이 같아도 새 상자면 다르다는 것. 뿌리는 「렌더링은 컴포넌트 함수를 위에서부터 다시 실행하는 것」이라는 그림이다(에이전트 해석).
