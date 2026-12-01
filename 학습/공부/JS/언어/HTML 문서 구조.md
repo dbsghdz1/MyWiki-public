@@ -4,8 +4,8 @@ area: JS
 audience: me
 status: active
 created: 2026-09-26
-updated: 2026-11-26
-aliases: [HTML 문서 구조, HTML 뼈대, 빵집 미션, X-Frame-Options, blockquote, scope, ul, ol, dl, 목록, strong, em, b vs strong, 하이퍼링크, target _blank, document fragment, 시맨틱 태그, semantic HTML, landmark, viewport, 뷰포트, charset, 문자 인코딩, UTF-8, void element, 빈 요소, boolean attribute, HTML entity, quirks mode, defer, form, FormData, 제출 버튼, button name value]
+updated: 2026-12-02
+aliases: [HTML 문서 구조, favicon, 파비콘, 상대 경로, 절대 경로, HTML 뼈대, 빵집 미션, X-Frame-Options, blockquote, scope, ul, ol, dl, 목록, strong, em, b vs strong, 하이퍼링크, target _blank, document fragment, 시맨틱 태그, semantic HTML, landmark, viewport, 뷰포트, charset, 문자 인코딩, UTF-8, void element, 빈 요소, boolean attribute, HTML entity, quirks mode, defer, form, FormData, 제출 버튼, button name value]
 projects:
   - "MyCryptoDiary"
 ---
@@ -117,6 +117,12 @@ projects:
 - 제출하면 브라우저가 폼 안에서 `name`이 있는 칸을 찾아 `name=value` 쌍으로 모아 `action`으로 HTTP 요청을 보낸다. `name`이 없는 칸은 보내지 않는다.
 - `method`의 기본값은 GET이라 값이 주소 뒤 `?a=1&b=2`에 실린다. 무언가를 바꾸는 요청은 POST로 본문에 싣는다. React 19에서 `action`에 Server Action 함수를 넣으면 Next가 POST로 보내고 값은 `FormData`로 도착한다.
 - 폼 안의 `<button>`은 기본이 제출 버튼이다. 눌린 버튼 하나의 `name=value`만 함께 실려 간다. 그래서 `name="rate"`는 같고 `value`만 10, 25, 50, 100인 버튼 4개로 상태 없이 비율을 보냈다 (`a0ca463`). 처음에 `name="10"`처럼 이름과 값을 바꿔 써서 서버의 `formData.get('rate')`가 `null`이 될 뻔했다.
+
+### 2026-12-02: 파비콘과 상대 경로 (MyCryptoDiary 이름 바꾸기)
+
+- **파비콘(favicon)**은 탭 제목 왼쪽의 작은 아이콘이다. Next는 `metadata`의 `icons` 값을 `<link rel="icon" href="...">`에 문자열 그대로 넣는다(`next/dist/lib/metadata/resolvers/resolve-icons.js`가 경로를 풀지 않음).
+- `href`의 경로는 브라우저가 **문서 주소 기준**으로 푼다. `./logo.svg`는 지금 주소의 폴더, `/logo.svg`는 사이트 맨 위다. `public/`의 파일은 맨 위(`/`)에 올라간다.
+- `/portfolio`처럼 한 단계 주소에서는 둘 다 `/logo.svg`라 차이가 안 보였고, Clerk의 `/sign-in/factor-one`에서만 `/sign-in/logo.svg`를 찾아 404가 났다. 리뷰가 잡았고 홍이 `/logo.svg`로 고쳤다 (`bad966b`). 터미널의 `./file`과 `/file` 차이와 같다.
 
 ## 참고 자료
 - roadmap.sh, [Anatomy of an HTML document](https://roadmap.sh/packs/html) — HTML pack 2강, 로그인 필요(본문은 홍이 붙여 준 원문으로 확인, 2026-09-26)

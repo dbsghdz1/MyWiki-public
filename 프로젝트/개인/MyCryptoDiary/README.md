@@ -1,14 +1,15 @@
 ---
 type: project
-title: "CoinPilot (MyCryptoDiary)"
+title: "SeedRun (MyCryptoDiary)"
 summary: "실시간 코인 시세로 시장가 매매와 자산, 수익률 랭킹을 경험하는 모의투자 서비스의 작업 진입점"
 status: active
 aliases:
   - My Crypto Diary
   - 마이 크립토 다이어리
   - CoinPilot
+  - SeedRun
 created: 2026-07-18
-updated: 2026-12-01
+updated: 2026-12-02
 slack_channel: 20-개인-my-crypto-diary
 repos:
   - "github.com/dbsghdz1/MyCryptoDiary"
@@ -16,7 +17,7 @@ related_wiki:
   - "React TypeScript 제품 개발"
 ---
 
-# CoinPilot (MyCryptoDiary)
+# SeedRun (MyCryptoDiary)
 
 ## 현재 카드
 
@@ -222,6 +223,7 @@ iOS에서 TypeScript·React로 옮겨가며 만드는 **주력 프로젝트**다
 
 ## 배운 것
 
+- [HTML 문서 구조](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/%EC%96%B8%EC%96%B4/HTML%20%EB%AC%B8%EC%84%9C%20%EA%B5%AC%EC%A1%B0.md): `./logo.svg`는 지금 주소의 폴더 기준, `/logo.svg`는 사이트 맨 위 기준이다. 파비콘을 상대 경로로 둬서 두 단계 주소에서만 404가 났다 (`bad966b`, 2026-12-02)
 - [useEffect와 StrictMode](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/React/useEffect%EC%99%80%20StrictMode.md): 의존성은 고르는 칸이 아니라 Effect가 읽는 값을 적는 칸이다. 배열과 객체는 상자를 비교해서 `[tickers]`, `[markets]` 둘 다 소켓 재연결을 일으켰고, 정렬한 문자열로 풀었다 (`e771a0c`, 2026-12-01)
 - [Feature-Sliced Design](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/React/Feature-Sliced%20Design.md) — 계층·슬라이스·세그먼트, `index.ts` public API, Next.js 루트 `app/`(URL·예약 파일)과 `src/`(제품 구현)의 경계, `app/api`와 `src/**/api`의 차이
 - [JavaScript 모듈 시스템](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/%EC%96%B8%EC%96%B4/JavaScript%20%EB%AA%A8%EB%93%88%20%EC%8B%9C%EC%8A%A4%ED%85%9C.md) — `export { default as X } from` 재수출, JS 모듈엔 접근제어자가 없어 슬라이스 경계는 언어가 아니라 린터가 지킨다
