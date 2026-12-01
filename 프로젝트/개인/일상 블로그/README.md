@@ -29,7 +29,7 @@ launch_approved: 2026-10-20
 ## 현재 카드
 
 - **단계**: 운영 시작. 2026-12-01 홍 결정으로 **맛집 글 먼저, 여행은 천천히**, 맛집 글을 쓰면서 SEO와 GEO를 공부한다. 실습 1
-- **현재**: 글 2편 발행(신사 버번바이츠 11-27, 서면 소인수분해 11-30). Slack 파이프라인은 11-30 Oracle 서버에 설치해 10분 타이머로 돈다(레포 `pipeline/scripts/install-server.sh`). 11-30 시점 Gemini가 혼잡(503)이라 실전 글은 아직 Claude가 직접 썼다. 12-01 `girok.day/admin` 방문 통계(D1 저장, 쿠키와 IP 저장 없음)와 Google Search Console 등록, 사이트맵 제출을 마쳤다
+- **현재**: 글 2편 발행(신사 버번바이츠 11-27, 서면 소인수분해 11-30). Slack 파이프라인은 11-30 Oracle 서버에 설치해 10분 타이머로 돈다(레포 `pipeline/scripts/install-server.sh`). 11-30 시점 Gemini가 혼잡(503)이라 실전 글은 아직 Claude가 직접 썼다. 12-01 `girok.day/admin` 방문 통계(D1 저장, 쿠키와 IP 저장 없음)와 Google Search Console 등록, 사이트맵 제출을 마쳤다. 12-01 홍 결정: 글은 배포할 때 항상 다섯 언어판(한국어, 영어, 일본어, 중국어 간체와 번체)을 함께 낸다. 서버 `BLOG_TRANSLATE=1`을 켰고 기존 두 글의 언어판을 붙였다(girok PR #8)
 - **다음 판정**: 맛집 글 10편이 쌓였을 때 Search Console 색인 수와 `/admin` 유입 경로(검색, AI 답변)를 보고 글 방식과 SEO 작업을 다시 본다
 - **지금 할 일**: SEO GEO 실습 2(식당 JSON-LD의 좌표, 영업시간 채우기와 전후 비교). Slack으로 첫 실전 글 올려 파이프라인 확인
 - **하지 않을 일**: AdSense 신청, 네이버 블로그 동시 게시, 계획서 밖 기능 추가
