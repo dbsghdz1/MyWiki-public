@@ -69,6 +69,7 @@ related_wiki:
 - 매수(`boolean`, `return;`, `throw`)와 매도(판별 유니온과 메시지)의 실패 표현이 다르다.
 - DB 동작과 비율 검사의 테스트가 없다(통합 테스트 범위는 홍과 정하기로 한 것).
 - `SellForm` 버튼 4개를 배열 `map`으로, `calculateRealizedPnl` 인자 4개(전부 `bigint`, 배율 셋)를 객체로.
+- `NavMenu`의 클래스 상수 분기(2026-12-01 홍 질문 「한 파일에서 많은 일이 일어나는 것 같다」). 지금은 상태별 완성 문자열 `ITEM_ACTIVE`와 `ITEM_IDLE`을 삼항으로 고른다. 이미 붙어 있는 `aria-current="page"`를 Tailwind `aria-[current=page]:` 접두사로 읽게 하면 JS 분기 없이 상태가 한 곳에만 남는다. 항목 하나를 그리는 부분은 같은 파일 아래 `NavItem` 보조 컴포넌트로 뺄 수 있다. 에이전트 판단: 50줄이고 깨진 곳이 없어 급하지 않다. 손본다면 `aria-current` 쪽이 CSS 선택자 공부가 된다. `src/widgets/app-shell/ui/NavMenu.tsx`
 
 ## 에이전트 작업 규칙
 
