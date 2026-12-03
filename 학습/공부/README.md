@@ -146,6 +146,7 @@ projects:
 #### JS/React
 - [React 컴포넌트와 JSX](JS/React/React%20%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8%EC%99%80%20JSX.md) — JSX는 HTML이 아니라 **함수 호출로 컴파일되는 JS**. `{ }` 안은 렌더 시점에 계산된다. `createRoot`는 서버 HTML을 버리고 `hydrateRoot`는 이어받는다 (2026-09-09)
 - [useEffect와 StrictMode](JS/React/useEffect%EC%99%80%20StrictMode.md) — 의존성 배열 세 가지(없음·`[]`·`[a]`), **`return`은 치울 일**이고 cleanup만 있는 코드는 냄새. StrictMode는 개발에서만 `setup → cleanup → setup` — cleanup에 fetch를 넣으면 개발에서만 되는 버그가 된다 (2026-09-23)
+- [React 렌더와 커밋](JS/React/React%20%EB%A0%8C%EB%8D%94%EC%99%80%20%EC%BB%A4%EB%B0%8B.md) — 렌더는 함수를 다시 불러 계산, 커밋은 달라진 곳만 DOM에 반영. 줄을 분리만 해서는 303줄이 그대로, `memo`를 걸어야 1줄. Profiler 읽는 법 (2026-12-03)
 - [서버 상태와 TanStack Query](JS/React/%EC%84%9C%EB%B2%84%20%EC%83%81%ED%83%9C%EC%99%80%20TanStack%20Query.md) — 서버 데이터는 **빌려 온 것**. 실측: `useEffect` 2줄·복귀 0줄 vs `useQuery` 1줄·복귀 +1줄. `staleTime`은 새로고침을 못 막고, `dehydrate`는 메모리 캐시를 JSON으로 말려 HTML에 싣는다 (2026-09-13)
 - [뮤테이션과 낙관적 업데이트](JS/React/%EB%AE%A4%ED%85%8C%EC%9D%B4%EC%85%98%EA%B3%BC%20%EB%82%99%EA%B4%80%EC%A0%81%20%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8.md) — 쓰기 쪽. 화면을 먼저 바꾸고 실패하면 되돌리는 처리 (2026-09-13 시작)
 - [외부 API 데이터 모델링](JS/React/%EC%99%B8%EB%B6%80%20API%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EB%AA%A8%EB%8D%B8%EB%A7%81.md) — 응답 타입 두 겹, 숫자로 들고 다니기, 메타데이터 하드코딩의 함정 (2026-08-20)

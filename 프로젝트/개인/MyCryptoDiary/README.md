@@ -9,7 +9,7 @@ aliases:
   - CoinPilot
   - SeedRun
 created: 2026-07-18
-updated: 2026-12-02
+updated: 2026-12-03
 slack_channel: 20-개인-my-crypto-diary
 repos:
   - "github.com/dbsghdz1/MyCryptoDiary"
@@ -223,6 +223,7 @@ iOS에서 TypeScript·React로 옮겨가며 만드는 **주력 프로젝트**다
 
 ## 배운 것
 
+- [React 렌더와 커밋](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/React/React%20%EB%A0%8C%EB%8D%94%EC%99%80%20%EC%BB%A4%EB%B0%8B.md): 렌더는 함수를 다시 불러 계산하는 것, 커밋은 달라진 곳만 DOM에 반영하는 것. 줄을 분리만 하면 303줄이 그대로 다시 그려지고 `memo`를 걸어야 1줄이 된다 (`8b2f27b`, `fd38d93`, 2026-12-03)
 - [HTML 문서 구조](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/%EC%96%B8%EC%96%B4/HTML%20%EB%AC%B8%EC%84%9C%20%EA%B5%AC%EC%A1%B0.md): `./logo.svg`는 지금 주소의 폴더 기준, `/logo.svg`는 사이트 맨 위 기준이다. 파비콘을 상대 경로로 둬서 두 단계 주소에서만 404가 났다 (`bad966b`, 2026-12-02)
 - [useEffect와 StrictMode](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/React/useEffect%EC%99%80%20StrictMode.md): 의존성은 고르는 칸이 아니라 Effect가 읽는 값을 적는 칸이다. 배열과 객체는 상자를 비교해서 `[tickers]`, `[markets]` 둘 다 소켓 재연결을 일으켰고, 정렬한 문자열로 풀었다 (`e771a0c`, 2026-12-01)
 - [Feature-Sliced Design](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/React/Feature-Sliced%20Design.md) — 계층·슬라이스·세그먼트, `index.ts` public API, Next.js 루트 `app/`(URL·예약 파일)과 `src/`(제품 구현)의 경계, `app/api`와 `src/**/api`의 차이
