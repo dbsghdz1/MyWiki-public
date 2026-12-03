@@ -4,7 +4,7 @@ area: JS
 audience: me
 status: active
 created: 2026-08-18
-updated: 2026-10-11
+updated: 2026-12-04
 aliases: [JS 문법, 객체 리터럴, 구조 분해, destructuring]
 projects:
   - "MyCryptoDiary"
@@ -86,6 +86,12 @@ false · 0 · "" · null · undefined · NaN
 `bigint` 나눗셈·`number`와의 경계는 [bigint와 정수 연산](bigint%EC%99%80%20%EC%A0%95%EC%88%98%20%EC%97%B0%EC%82%B0.md)으로 분리했다 (2026-09-16).
 
 ## 기록
+
+### 2026-12-04 — 빈 객체는 truthy, `const` 객체도 안은 바뀐다 (MyCryptoDiary #20)
+
+- `if (!batch) return`으로 빈 보관함을 거르려 했지만 `{}`는 truthy라 `!{}`는 `false`다. 비었는지는 `Object.keys(batch).length === 0`으로 본다. Swift에서 빈 딕셔너리가 `nil`이 아니라 `isEmpty`로 보는 것과 같다.
+- `const pending = {}`에 `pending[code] = next`는 된다. `const`는 이름이 다른 상자를 가리키지 못하게 할 뿐 상자 안은 막지 않는다. `pending = {}`로 바꿔 끼우려면 `let`. Swift Dictionary는 값 타입이라 넣으려면 `var`인 것과 반대라서 헷갈렸다.
+- 근거: `49ff305`
 
 ### 2026-09-09 — `SyntaxError`는 원인보다 뒤에서 터진다
 

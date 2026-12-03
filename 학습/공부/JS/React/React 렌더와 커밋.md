@@ -4,7 +4,7 @@ area: JS
 audience: me
 status: active
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 aliases: [render, commit, memo, React.memo, Profiler, 리렌더]
 projects:
   - "MyCryptoDiary"
@@ -50,6 +50,17 @@ const MarketRow = memo(function MarketRow({ item, ticker }: MarketRowProps) {
 - Xcode의 Instruments(Time Profiler)와 같은 자리다.
 
 ## 기록
+
+### 2026-12-04 — 메시지를 모아 0.5초마다 반영했다 (#20)
+
+- 구조: 일꾼 둘이 보관함 하나를 같이 쓴다. `onmessage`는 `pending[code] = next`로 넣기만 하고(같은 코인은 덮어써서 마지막 값만 남는다), `setInterval`이 0.5초마다 `setTickers((prev) => ({ ...prev, ...batch }))` 한 번으로 반영한다. cleanup에서 소켓 닫기와 `clearInterval`을 짝으로 둔다.
+- 막힌 곳 1: 처음엔 `setInterval`을 `onmessage` 안에 넣어 메시지마다 타이머가 늘어났고, 다음엔 `onmessage` 함수 자체를 `setInterval`에 넘겼다. "두 일꾼은 서로 부르지 않는다" 그림을 보고 떼어 냈다. Swift로 치면 `Timer`를 델리게이트 콜백이 아니라 `viewDidLoad`에서 한 번 거는 것.
+- 막힌 곳 2: `{ ...prev, container }`는 `container`라는 칸 하나를 만든다. 객체 안의 키들을 합치려면 `...container`로 펼친다. `map`은 필요 없다.
+- 함정: `setTickers`에 넘긴 함수는 React가 나중에(렌더할 때) 실행할 수 있다. 그 함수가 `pending`을 직접 읽으면 다음 줄 `pending = {}` 뒤의 빈 상자를 합칠 수 있다. 비우기 전에 `const batch = pending`으로 붙잡아 두고 그걸 넘긴다.
+- 리뷰 반영: 0.5초 동안 메시지가 없으면 `Object.keys(batch).length === 0`으로 건너뛴다(`!batch`는 빈 객체가 truthy라 안 걸린다). 간격은 `TICKER_FLUSH_MS`, 묶음 타입은 `TickerMap`.
+- 예측과 결과: 홍은 "0.5초면 초당 2번"이라고 예측했고 맞았다. 30초에 목록 커밋 60번, 커밋 시간 합계 831ms → 271ms, 글자 칠 때 스크립트 실행 합계 1,954ms → 957ms(`measurements/batch.json`). 전체 초당 커밋 6.1은 위쪽 현재가 칸(`MarketTicker`)의 자기 소켓 커밋 122번이 섞인 값이다. 한 커밋은 0.7ms → 1ms로 늘었다(한 번에 1줄 대신 11줄쯤).
+- Profiler 개발 모드에서 「Rendered at」이 0.3s, 0.8s, 1.3s ... 4.8s로 찍혀 0.5초 간격을 눈으로 확인했다.
+- 근거: `43d8522`, `49ff305`, PR #27과 #26
 
 ### 2026-12-03 — 마켓 목록 줄에 `memo`를 걸고 숫자로 확인했다 (#19)
 
