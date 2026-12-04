@@ -4,8 +4,8 @@ area: JS
 audience: me
 status: active
 created: 2026-11-18
-updated: 2026-11-21
-aliases: [Tailwind, flex, flex-1, overflow-y-auto, 화면 틀 레이아웃, items-start, self-start, h-full, 교차축 정렬]
+updated: 2026-12-04
+aliases: [Tailwind, flex, flex-1, overflow-y-auto, 화면 틀 레이아웃, items-start, self-start, h-full, 교차축 정렬, 반응형, 모바일 우선, md:, xl:, shrink-0]
 projects:
   - "MyCryptoDiary"
 ---
@@ -78,6 +78,19 @@ div  flex h-screen                    가로로 둘을 놓고 높이는 화면�
   - 모르는 클래스는 오류 없이 무시된다. `glas` 오타로 카드 하나만 배경이 빠졌다
 - 근거: MyCryptoDiary `33549f1`, `src/_pages/exchange/ui/ExchangePage.tsx`
 
+### 2026-12-04: 주문 칸을 아래로 보내려면 왜 상자로 감싸야 하나
+- 궁금했던 것: [MyCryptoDiary](../../../../%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/%EA%B0%9C%EC%9D%B8/MyCryptoDiary/README.md) 거래소가 1000px 남짓에서 깨졌다. 가격 `KRW`가 잘리고 `가격 추이`와 탭이 글자마다 줄바꿈됐다. 「주문 칸을 아래로 보내려면 가운데와 주문을 한 상자에 넣어야 한다」는 안내를 듣고 「왜 그래야 하는지 모르겠다」고 했다
+- 파고든 길: 저장소 밖 HTML 파일에서 색 상자 A, B, C로 375, 768, 1280 모양을 만들었다. 처음에는 폭마다 상자 묶음을 하나씩 세 개 만들었다. 묶음은 하나이고 그 하나가 폭에 따라 모양을 바꾼다는 것(Swift size class와 같다)을 듣고 하나로 줄였다. 거래소로 옮길 때 `xl:flex-row`를 한 칸 안쪽 상자에 달아 시세와 차트가 나란히 서는 것을 보고 옮겼다
+- 알게 된 것:
+  - 배치 클래스(`flex-row`, `flex-col`)는 그 상자의 바로 아래 자식만 배치한다. 일부 자식만 방향을 바꾸려면 그 자식들을 한 상자에 넣고 그 상자에 규칙을 단다
+  - Tailwind는 모바일 우선이다. 접두어 없는 클래스가 0px부터 전부에 적용되고, `md:`(768px), `xl:`(1280px)은 그 폭 이상에서만 덮어쓴다. `375:` 같은 접두어는 없다
+  - `flex-row`, `flex-col`은 `flex`가 같이 있어야 동작한다
+  - 처음 깨진 원인은 양옆 칸 `shrink-0`이 폭을 먼저 가져가 가운데만 눌린 것이다. 세로로 쌓자 같은 일이 높이에서 일어나, 바깥 `h-full` 안에서 시세와 주문이 높이를 가져가고 `flex-1` 차트가 0이 됐다. `h-80 shrink-0 xl:flex-1 xl:min-h-0`으로 좁을 때 320px를 지켰다
+  - `shrink-0`은 「자리가 모자라도 나는 안 줄어든다」. `h-80`만으로는 희망이고 `shrink-0`까지 있어야 그 밑으로 안 준다
+  - 반응형 설계는 내용의 중요도 순서를 먼저 정한다. 그 순서가 코드 순서와 같으면 좁은 화면에서는 쌓기만 하면 된다
+- 근거: MyCryptoDiary `54d0e66`, PR #33, `src/_pages/exchange/ui/ExchangePage.tsx`
+
 ## 막힌 것
 
-- 폭이 넓은 내용(차트, 표)이 본문에 들어오면 이 틀이 어떻게 깨지는가. code-review가 `shrink-0`과 `min-w-0`을 지적했지만 증상을 본 뒤에 고치기로 했다(2026-11-18 결정). 11-19 차트 작업에서 확인한다
+- ~~폭이 넓은 내용(차트, 표)이 본문에 들어오면 이 틀이 어떻게 깨지는가~~ 2026-12-04에 1000px 남짓에서 가운데 칸이 눌려 깨졌고 반응형으로 풀었다(위 기록)
+- 휴대폰 375px에서 목록 200개 남짓을 그대로 쌓을지, 높이를 정해 안에서만 스크롤할지
