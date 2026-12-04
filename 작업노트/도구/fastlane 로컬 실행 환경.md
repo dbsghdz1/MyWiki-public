@@ -6,7 +6,7 @@ area: 도구
 audience: ai
 status: active
 created: 2026-08-26
-updated: 2026-08-26
+updated: 2026-12-04
 projects:
   - "탭탭"
 ---
@@ -35,6 +35,12 @@ projects:
 - **`bundle install`은 `Gemfile.lock`의 CHECKSUMS 섹션을 채워 넣는다.** 결국 bundler를 안 쓰기로 했다면 되돌려야 팀 저장소에 노이즈가 안 남는다.
 
 ## 기록
+
+### 2026-12-04 — `upload_to_app_store`가 실패로 끝났는데 업로드는 됐다 (Xcode 27.2 altool)
+
+- altool 출력에 `UPLOAD SUCCEEDED with no errors`와 전송 바이트가 찍힌 뒤 `ERROR: [ContentDelivery.Uploader…] Failed to create URL for 'CDUploaderStateInfoResumeFilePath'. The file doesn’t exist.`가 이어졌고, fastlane 2.237이 `Error uploading ipa file`로 lane을 실패 처리했다. 2분 뒤 ASC에서 빌드가 `VALID`였다.
+- 다시 올리지 않는다(같은 빌드 번호는 중복으로 거절된다). `asc get "/v1/builds?filter[app]=<id>&filter[version]=<빌드>"`로 판정한다. `asc`는 JSON 앞에 `[200]` 같은 상태 줄을 찍으므로 첫 `{`부터 파싱한다. appstore-release 스킬 플레이북에도 같은 줄을 넣었다.
+- 근거: [한능검 2.4.0 기록](../../%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/%EA%B0%9C%EC%9D%B8/%ED%95%9C%EB%8A%A5%EA%B2%80/%ED%9A%8C%EB%8F%85%EA%B3%BC%2081%ED%9A%8C%202026-12-04.md), 업로드 로그와 ASC `builds` 조회(15:38 `VALID`), Claude 대화 2026-12-04.
 
 ### 2026-08-26 — 탭탭 macOS 1.1.0 build 3 TestFlight 업로드
 

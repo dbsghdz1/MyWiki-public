@@ -6,7 +6,7 @@ area: Apple
 audience: ai
 status: active
 created: 2026-08-20
-updated: 2026-10-11
+updated: 2026-12-04
 projects:
   - "Zappy"
   - "보험찾개냥"
@@ -27,6 +27,12 @@ projects:
 - **단, UTF-8 15바이트 이하 Swift 문자열 리터럴은 바이너리에 리터럴로 안 남는다** — Swift small string은 명령어 immediate로 인라인 인코딩된다. `strings`·바이트 검색의 대상과 대조군은 **16바이트 이상** 문자열로 골라야 한다. 실측(Zappy 1.12.0, 2026-08-28): 살아 있는 코드의 `"BatteryPercent"`(14B)는 0건, `"AppleSmartBattery"`(17B)는 1건. 짧은 대조군을 썼다면 "제거 확인"이 헛검증이 될 뻔했다.
 
 ## 기록
+
+### 2026-12-04 — Xcode 27.2로 올린 뒤 시뮬레이터가 막힌다: CoreSimulator out of date와 첫 실행 구성 요소
+
+- 증상: `xcrun simctl list`가 끝나지 않았고, 그 뒤에 `xcodebuild -runFirstLaunch`와 SecurityAgent(관리자 암호 창)가 떠 있었다. 그동안 xcodebuild는 `CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1174.21.0)`과 `DVTCoreDeviceCore` 플러그인 로드 실패를 찍고 시뮬레이터 지원을 끈다. 기기용 `archive`와 `-showBuildSettings`는 그대로 된다.
+- 홍이 암호를 넣자 `Install Succeeded`와 `CoreSimulator detected version change` 뒤로 시뮬레이터가 돌아왔다. 관리자 암호는 사람만 넣을 수 있으니, Xcode를 올린 날은 시뮬레이터 작업 전에 먼저 알린다.
+- 근거: [한능검 2.4.0 기록](../../%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/%EA%B0%9C%EC%9D%B8/%ED%95%9C%EB%8A%A5%EA%B2%80/%ED%9A%8C%EB%8F%85%EA%B3%BC%2081%ED%9A%8C%202026-12-04.md), 세션의 `ps` 출력(`runFirstLaunch`, SecurityAgent)과 xcodebuild 경고, Claude 대화 2026-12-04.
 
 ### 2026-09-02 — tuist `extendingDefault`는 버전을 **"1.0" 리터럴로 박는다** ★★ (Fadeo 1.1)
 

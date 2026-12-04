@@ -5,7 +5,7 @@ audience: me
 status: active
 created: 2026-12-03
 updated: 2026-12-04
-aliases: [render, commit, memo, React.memo, Profiler, 리렌더]
+aliases: [render, commit, memo, React.memo, Profiler, 리렌더, useDeferredValue, Rules of Hooks]
 projects:
   - "MyCryptoDiary"
 ---
@@ -51,6 +51,24 @@ const MarketRow = memo(function MarketRow({ item, ticker }: MarketRowProps) {
 
 ## 기록
 
+### 2026-12-04 — 검색 거르기를 `useDeferredValue`로 미뤘다 (#21)
+
+- 개념: `useDeferredValue(query)`는 같은 내용을 한 박자 늦게 따라오는 값을 돌려준다. 키를 누르면 React는 먼저 **이전 값으로** 한 번 빠르게 렌더하고, 뒤에서 새 값으로 다시 렌더한다. 뒤 렌더 중에 키가 또 눌리면 그 렌더를 버리고 입력부터 처리한다. 정해 둔 시간을 기다리는 디바운스와 달리 고정 지연이 없다.
+- 표로 이해한 것 (`b`를 치는 순간):
+
+| 순간 | `query` | `deferredQuery` |
+|---|---|---|
+| 1차 렌더 (급함) | `'b'` | `''` 이전 값 |
+| 뒤에서 2차 렌더 | `'b'` | `'b'` |
+
+- `memo`가 짝인 이유: 1차 렌더에서 목록이 받는 값이 그대로여야 하고(`useDeferredValue`), 그대로면 실제로 건너뛰어야 한다(`memo`). 둘 중 하나만 있으면 입력이 안 빨라진다. 문서 예제는 목록 전체를 `memo`로 감싸고, 우리는 줄(`MarketRow`)만 감싸서 1차 렌더에서도 `filter`와 `map`은 돈다.
+- `initialValue`는 로딩바 같은 화면 요소가 아니라 `value`와 같은 종류의 **값**이다. 첫 렌더엔 이전 값이 없어 미룰 수 없으니 대신 쓸 값을 직접 준다.
+- 막힌 곳 1: 훅을 `useEffect`에 넘긴 함수 안에 두자 `react-hooks/rules-of-hooks` 오류가 났다. React는 훅을 이름이 아니라 **부른 순서**로 기억하므로 매 렌더 같은 순서로 불려야 하고, effect 콜백은 렌더가 끝난 뒤 따로 불린다. 확인법: 그 줄의 들여쓰기가 `const [query, setQuery]`와 같은지.
+- 막힌 곳 2: 처음엔 입력 칸 `value`를 늦은 값으로 바꿨다. 글자가 늦게 찍혀 막으려던 걸 오히려 만든다. "키를 누르자마자 바뀌어야 하나" 표로 나누고 스스로 되돌렸다. 입력 칸은 `query`, `keyword`와 한글 이름 `filter`는 `deferredQuery`.
+- 콘솔 읽기: 줄 끝 `VM1440:1`은 콘솔에 직접 친 코드라는 표시고, 뒤에 붙는 `undefined`는 `console.log`의 반환값이지 로그가 아니다. 브레이크포인트에 멈춰 있으면 React가 다음 렌더를 못 한다. 렌더마다 값을 보려면 `console.log`를 파일에 넣는다. `'use client'` 컴포넌트도 첫 렌더는 서버에서 돌아 그 로그는 터미널에 찍힌다.
+- 측정 (전 2회, 후 3회, 녹화 메시지 재생, CPU 4배 느리게): INP 64, 56ms → 24ms 세 번, 16ms 넘은 키 26번 → 2~6번, 중앙값은 그대로 9ms 안팎. 타이핑 중 스크립트 시간은 15~25% 늘었다. 일을 줄인 게 아니라 **순서를 바꾼** 것이다. 「키에서 화면까지」는 입력 칸이 그려진 시점까지만 재므로 목록이 늦게 나오는지는 이 숫자로 알 수 없다.
+- 근거: `27b008c`, `f42854e`, PR #29와 #30 (`measurements/batch-2.json`, `deferred-2.json`)
+
 ### 2026-12-04 — 메시지를 모아 0.5초마다 반영했다 (#20)
 
 - 구조: 일꾼 둘이 보관함 하나를 같이 쓴다. `onmessage`는 `pending[code] = next`로 넣기만 하고(같은 코인은 덮어써서 마지막 값만 남는다), `setInterval`이 0.5초마다 `setTickers((prev) => ({ ...prev, ...batch }))` 한 번으로 반영한다. cleanup에서 소켓 닫기와 `clearInterval`을 짝으로 둔다.
@@ -89,6 +107,8 @@ const MarketRow = memo(function MarketRow({ item, ticker }: MarketRowProps) {
 
 - [Render and Commit, react.dev](https://react.dev/learn/render-and-commit)
 - [memo, react.dev](https://react.dev/reference/react/memo)
+- [useDeferredValue, react.dev](https://react.dev/reference/react/useDeferredValue)
+- [Rules of Hooks, react.dev](https://react.dev/reference/rules/rules-of-hooks)
 - [Profiler 소개, React 블로그](https://legacy.reactjs.org/blog/2018/09/10/introducing-the-react-profiler.html)
 
-출처: Claude 대화, 2026-12-03
+출처: Claude 대화, 2026-12-03, 2026-12-04

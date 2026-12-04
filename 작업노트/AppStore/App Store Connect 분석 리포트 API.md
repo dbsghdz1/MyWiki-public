@@ -6,7 +6,7 @@ area: AppStore
 audience: ai
 status: active
 created: 2026-09-01
-updated: 2026-09-01
+updated: 2026-12-04
 projects:
   - "탭탭"
 ---
@@ -33,6 +33,16 @@ projects:
 - 도구: `(로컬 경로)`에 인증된 raw 호출 `asc get <path>` · `asc post <path> <json>`을 추가했다(2026-09-01). 키는 `fastlane/.env`를 읽고, 키 파일 경로가 `AuthKey.p8`이 아니면 `ASC_KEY_PATH=<경로>`로 넘긴다 — 탭탭은 `.env`의 `ASC_KEY_FILEPATH` 값을 그대로 쓰면 된다.
 
 ## 기록
+
+### 2026-12-04 — 리포트 파일을 받아 첫 다운로드와 노출을 일별로 집계했다 (탭탭)
+
+- 맥락: 탭탭의 설치 추세를 보려고 r3과 r14를 일별로 받았다.
+- 배운 것:
+  - 받는 순서는 `/v1/analyticsReports/<리포트ID>-<요청ID>/instances?filter[granularity]=DAILY`에서 instance를 고르고, `/v1/analyticsReportInstances/<instance ID>/segments`의 `url`을 인증 없이 받는 것이다. 파일은 gzip으로 묶인 탭 구분 표이고 첫 줄이 헤더다. `asc get`은 첫 줄에 `[200]` 같은 상태 줄을 찍으므로 JSON으로 읽기 전에 떼어 낸다.
+  - 2026-12-04 조회에서 r3과 r14의 DAILY instance는 각각 35개, 가장 이른 처리일이 10-30이었다. 요청은 09-01에 만들었으므로 일별 파일은 한 달 남짓만 남는 것으로 본다. 오래된 추세는 WEEKLY instance로 본다.
+  - r6(설치와 삭제)은 WEEKLY 2개뿐이었고, r8(앱 세션)과 r162(Safari 확장 사용)는 DAILY와 WEEKLY 모두 0개였다. 작은 앱은 개인정보 기준에 걸려 리포트 자체가 비는 것으로 보인다(추정).
+  - 첫 다운로드는 `Download Type`이 `First-time download`인 행만 센다. 같은 5주에 자동 업데이트 24, 복원 14, 수동 업데이트 14가 첫 다운로드 14와 섞여 있었다.
+- 근거: iOS 앱 6754357960의 ONGOING 요청 `d20791e4…`, 2026-12-04 조회. 집계 결과는 탭탭 기록.
 
 ### 2026-09-01 — 탭탭 iOS·macOS 분석 지표를 보려다 파이프라인부터 켠 건
 

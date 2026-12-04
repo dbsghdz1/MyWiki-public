@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-08-28
-updated: 2026-11-25
+updated: 2026-12-04
 ---
 
 # App Store 심사 이력 — 한능검 정복
@@ -280,3 +280,14 @@ Play Console의 새 앱 양식에 기존 입력명 「한능검 기출」과 기
 - 진행: 에이전트의 `fastlane ios release`는 auto 모드 분류기가 「Destructive or Unwanted Actions」로 막았다. 로컬 `fastlane ios archive`만 에이전트가 하고, 업로드와 제출은 홍이 `!`로 실행했다.
 - 지뢰: `upload_ipa` 바로 뒤에 이어 돌린 `submit`은 빌드가 ASC 목록에 아직 없어 빌드 연결과 제출 없이 끝났다(18:59 업로드, 빌드 19가 `VALID`로 보인 것은 19:02). 출력이 잘려 에러 문구는 보지 못했다. `VALID`가 된 뒤 `submit`만 다시 돌려 제출됐다. 11-16에는 같은 순서가 3분 만에 통과했으므로 애플 처리 시간에 따라 갈린다. 다음부터는 `asc get "/v1/builds?filter[app]=<id>&filter[version]=<빌드>"`로 `VALID`를 확인한 뒤 `submit`을 돌린다.
 - Android: versionCode 20(2.3.6) 비공개 테스트 빌드를 준비했다. 서명은 홍이 `tools/android-sign-test.sh`로 한다.
+
+## 2.4.0 (20): 2026-12-04 제출, 심사 대기
+
+홍이 차별점 업데이트를 요청했고 「지금 제출」과 개인정보처리방침 개정안 게시를 승인했다. 오후에 아카이브와 업로드를 마쳤고(빌드 20 `VALID`), 홍이 App Privacy와 Notion 방침을 고쳤다고 알린 뒤 20:08 KST에 심사 제출했다. 조회로 2.4.0 `WAITING_FOR_REVIEW`, 빌드 20 연결(`VALID`), 승인 뒤 자동 출시를 확인했다. 근거: ASC API `builds`와 `appStoreVersions` 조회, fastlane 로그, Claude 대화 2026-12-04. [작업 기록](%ED%9A%8C%EB%8F%85%EA%B3%BC%2081%ED%9A%8C%202026-12-04.md)
+
+- 내용: 회독(결과 화면의 n회독 시작과 회독 기록, 오답노트 또 틀린 문제), 제81회 심화 50문항, 무료 해설 회차 81회, 익명 사용 집계 첫 출시(`pass_start` 추가).
+- 버전: 앱과 위젯 2.4.0(20), `src/Settings.tsx`와 Fastfile 2.4.0, 빌드 20. Android 2.4.0(22)은 미서명 AAB 검증까지 했다.
+- 스크린샷: 7장으로 바꿨다(02가 회독 컷). 이번만 `deliver_all`을 `skip_screenshots: false`와 `overwrite_screenshots: true`로 두었다. 제출 때 옛 6장(세트 4개)을 지우고 새 7장을 올렸고 「Successfully uploaded all screenshots」는 한 번만 찍혔다. 제출 직후 `asc screenshots`로 한국어와 영어의 iPhone, iPad 네 세트가 모두 7장(01~07, i01~i07)이고 중복이 없음을 확인한 뒤 `skip_screenshots: true`로 되돌렸다. 스크린샷을 바꾸는 릴리스에서만 다시 켠다.
+- 지뢰: `fastlane ios upload_ipa`가 실패로 끝났는데 altool 출력은 `UPLOAD SUCCEEDED with no errors`였다. Xcode 27.2 altool이 `Failed to create URL for 'CDUploaderStateInfoResumeFilePath'` ERROR 줄을 남기고, fastlane 2.237이 그 줄을 실패로 본다. 2분 뒤 빌드가 `VALID`였다. 다시 올리지 않는다. [fastlane 로컬 실행 환경](../../../%EC%9E%91%EC%97%85%EB%85%B8%ED%8A%B8/%EB%8F%84%EA%B5%AC/fastlane%20%EB%A1%9C%EC%BB%AC%20%EC%8B%A4%ED%96%89%20%ED%99%98%EA%B2%BD.md)
+- 개인정보: App Privacy(사용 데이터 > 제품 상호작용, 구매 > 구매 내역, 목적 분석, 사용자와 연결 안 됨, 추적 안 함)와 Notion 개인정보처리방침(개정안 `store/개인정보처리방침_2.4.0_개정안.md`)은 Aside 브라우저에 로그인이 없어 홍이 직접 했다. App Privacy는 공개 API로 확인할 수 없다. Notion은 제출 직후에도 등록 주소의 공개 내용이 8월 30일 판이었다(Notion 공개 API `loadPageChunk`, 가장 늦은 블록 수정 08-30 00:31 KST). 홍 지시(「일단 제출해」)로 그대로 제출했고 다시 확인한다. [남은 것](%ED%9A%8C%EB%8F%85%EA%B3%BC%2081%ED%9A%8C%202026-12-04.md#남은-것)
+- 제출: `web/scripts/release-2.4.0.sh`(이미 올린 빌드는 건너뛰고 `VALID`를 확인한 뒤 `fastlane ios submit`, 끝나면 상태와 세트별 스크린샷 장수 출력). 2.3.6 때와 달리 auto 모드 분류기에 막히지 않아 에이전트가 직접 돌렸다. 업로드 건너뜀부터 제출까지 약 1분 30초.
