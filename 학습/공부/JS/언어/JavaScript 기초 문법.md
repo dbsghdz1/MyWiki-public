@@ -4,7 +4,7 @@ area: JS
 audience: me
 status: active
 created: 2026-08-18
-updated: 2026-12-04
+updated: 2026-12-06
 aliases: [JS 문법, 객체 리터럴, 구조 분해, destructuring]
 projects:
   - "MyCryptoDiary"
@@ -86,6 +86,15 @@ false · 0 · "" · null · undefined · NaN
 `bigint` 나눗셈·`number`와의 경계는 [bigint와 정수 연산](bigint%EC%99%80%20%EC%A0%95%EC%88%98%20%EC%97%B0%EC%82%B0.md)으로 분리했다 (2026-09-16).
 
 ## 기록
+
+### 2026-12-06 — `in`은 물려받은 키도 본다 (MyCryptoDiary #40)
+
+- 증상: 주소에 `?range=toString`을 넣으면 거래소가 500으로 끝났다. `?range=aa`는 `day`로 바뀌어 멀쩡했다
+- 객체에서 키를 찾을 때 JS는 내가 적은 키를 먼저 보고, 없으면 모든 객체가 공유하는 부모(프로토타입)에서 찾는다. `toString`, `constructor`는 부모에 있어서 `{}`에도 있다. `aa`는 어디에도 없어서 `undefined`다
+- 그래서 `'toString' in CANDLE_RANGES`는 `true`다. 꺼내면 설정 객체 대신 함수가 나오고, 함수에는 `path`, `count`가 없어 둘 다 `undefined`가 된다. 업비트 주소가 `candles/undefined`가 되어 404, `getCandles`가 throw했다
+- 「내가 적은 키인가」는 `Object.hasOwn(obj, key)`로 묻는다. 처음에 `Object.hasOwn({ value }, 'toString')`으로 써서 모든 값이 `false`가 됐다. 두 칸이 「어느 객체에서」, 「어떤 이름을」이라는 것을 보고 `Object.hasOwn(CANDLE_RANGES, value)`로 고쳤다
+- 서버 컴포넌트에서 도는 코드에는 브라우저 DevTools의 `debugger`가 걸리지 않는다. `console.log`는 `npm run dev` 터미널에 나오고, 멈추려면 `next dev --inspect`와 `chrome://inspect`를 쓴다
+- 근거: MyCryptoDiary `efca5ee`, 테스트 `8c1ce82`(`candleRange.test.ts`), PR #41
 
 ### 2026-12-04 — 빈 객체는 truthy, `const` 객체도 안은 바뀐다 (MyCryptoDiary #20)
 

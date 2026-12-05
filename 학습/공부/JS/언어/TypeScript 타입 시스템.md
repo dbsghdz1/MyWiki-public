@@ -4,7 +4,7 @@ area: JS
 audience: me
 status: active
 created: 2026-08-18
-updated: 2026-11-26
+updated: 2026-12-06
 aliases: [타입 소거, type erasure, 컴파일 타임 런타임, 판별 유니온, discriminated union, Record, 리터럴 넓어짐]
 projects:
   - "MyCryptoDiary"
@@ -72,6 +72,15 @@ import type { UpbitTicker } from './types';
 타입만 가져올 때 쓴다. "컴파일 때만 필요하다"고 명시하는 것이라 **빌드 결과에서 이 import 줄 자체가 지워진다**. 값(함수·상수)을 가져올 땐 그냥 `import`.
 
 ## 기록
+
+### 2026-12-06: `as`는 검사가 아니라 약속이다 (MyCryptoDiary #40)
+
+- `toCandleRange`의 `value in CANDLE_RANGES ? (value as CandleRange) : 'day'`에서 검사(`in`)가 틀렸는데 `as`가 「믿어」라고 덮어서 컴파일러가 아무 말도 못 했다
+- `as`를 지우면 `Type 'string' is not assignable to type 'CandleRange'`가 난다. `Object.hasOwn`이 `true`를 줘도 TypeScript는 `value`를 좁히지 않는다. `typeof`, `!== undefined`처럼 TypeScript가 아는 검사만 저절로 좁혀진다
+- 타입 술어 `function isX(v: string): v is CandleRange`는 「이 검사를 통과하면 믿어」다. 약속이 검사 함수 한 곳에 붙어서, 검사 없이 값을 넘기는 실수를 막는다. 다만 함수 몸통이 맞는지는 TypeScript도 확인하지 않는다. `Array.isArray`가 같은 방식이다
+- **홍 결정**: 기간 값을 검사하는 곳이 하나뿐이라 이번에는 `as`를 남겼다. 두 번째로 쓰는 곳이 생기면 타입 술어로 뺀다
+- 테스트 기댓값에 타입을 넣을 수는 없다. 실행할 때는 타입이 지워지고 `'day'` 글자만 남는다. `toBe('dya')`는 타입 에러가 안 나지만 테스트가 빨간불로 잡는다. 굳이 묶으려면 `'day' satisfies CandleRange`. 보통은 읽기 쉬운 값 그대로 둔다
+- 근거: MyCryptoDiary `src/entities/market/model/candleRange.ts`, PR #41
 
 ### 2026-11-26: 매도 실패 이유를 타입으로 나누기 (MyCryptoDiary)
 

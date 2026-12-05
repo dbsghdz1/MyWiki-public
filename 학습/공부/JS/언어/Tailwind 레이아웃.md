@@ -4,7 +4,7 @@ area: JS
 audience: me
 status: active
 created: 2026-11-18
-updated: 2026-12-04
+updated: 2026-12-06
 aliases: [Tailwind, flex, flex-1, overflow-y-auto, 화면 틀 레이아웃, items-start, self-start, h-full, 교차축 정렬, 반응형, 모바일 우선, md:, xl:, shrink-0]
 projects:
   - "MyCryptoDiary"
@@ -89,6 +89,15 @@ div  flex h-screen                    가로로 둘을 놓고 높이는 화면�
   - `shrink-0`은 「자리가 모자라도 나는 안 줄어든다」. `h-80`만으로는 희망이고 `shrink-0`까지 있어야 그 밑으로 안 준다
   - 반응형 설계는 내용의 중요도 순서를 먼저 정한다. 그 순서가 코드 순서와 같으면 좁은 화면에서는 쌓기만 하면 된다
 - 근거: MyCryptoDiary `54d0e66`, PR #33, `src/_pages/exchange/ui/ExchangePage.tsx`
+
+### 2026-12-06: 좁은 화면에서 사이드바 대신 아래 탭
+- 궁금했던 것: 사이드바와 아래 탭은 모양이 아예 다르니 코드를 다시 짜야 하나, 폭으로 `if`를 나누나. 그리고 `hidden`을 왜 바깥 `div`가 아니라 `aside`에 다나
+- 알게 된 것:
+  - 둘 다 만들어 두고 CSS로 하나만 보이게 한다. 사이드바는 `hidden md:flex`, 탭은 `md:hidden`. JS `if`로 폭을 나누면 서버는 화면 폭을 몰라서 처음 그림이 틀렸다가 바뀌며 깜빡인다
+  - `hidden`과 `md:flex`는 둘 다 `display`를 정한다. 768px 미만에는 `hidden`만 켜지고, 이상에서는 둘 다 켜지는데 `md:`가 이긴다. className 안 글자 순서와는 상관없다. 그래서 원래 `flex`를 `hidden md:flex`로 바꾼다
+  - `hidden`은 그 상자와 안의 전부를 지운다. 바깥 `div`는 사이드바가 아니라 화면 전체(사이드바와 내용)를 감싼다. 여는 태그와 닫는 태그를 짝지어 보고 알았다
+  - `fixed` 탭은 본문 위에 떠서 본문 끝을 가린다. `main`에 `pb-22`(탭 64px + 원래 24px)를 주고 `md:pb-6`으로 넓은 화면은 되돌렸다(CodeRabbit Major 지적)
+- 근거: MyCryptoDiary `13be8e6`, `0612f5f`, PR #44, `src/widgets/app-shell/ui/BottomTab.tsx`
 
 ## 막힌 것
 
