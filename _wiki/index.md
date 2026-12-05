@@ -20,7 +20,7 @@ status: active
 | [Fadeo](../%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/%EA%B0%9C%EC%9D%B8/%EC%A6%89%EC%84%9D%EC%B9%B4%EB%A9%94%EB%9D%BC/README.md) | 기다림과 흔들기 경험을 살린 iOS 즉석카메라 앱의 작업 진입점 | active | 2026-11-19 |
 | [math-sprint](../%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/%EA%B0%9C%EC%9D%B8/math-sprint/README.md) | Apps in Toss용 짧은 두뇌 퀴즈 스프린트 게임의 작업 진입점 | paused | 2026-11-19 |
 | [PourCalc](../%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/%EA%B0%9C%EC%9D%B8/PourCalc/README.md) | 미국 DIY 사용자를 위한 콘크리트 자재량 계산기 웹사이트로, 구글 검색 유입과 웹 광고 수익 가능성을 시험한다 | active | 2026-11-25 |
-| [SeedRun (MyCryptoDiary)](../%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/%EA%B0%9C%EC%9D%B8/MyCryptoDiary/README.md) | 실시간 코인 시세로 시장가 매매와 자산, 수익률 랭킹을 경험하는 모의투자 서비스의 작업 진입점 | active | 2026-12-05 |
+| [SeedRun (MyCryptoDiary)](../%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/%EA%B0%9C%EC%9D%B8/MyCryptoDiary/README.md) | 실시간 코인 시세로 시장가 매매와 자산, 수익률 랭킹을 경험하는 모의투자 서비스의 작업 진입점 | active | 2026-12-06 |
 | [Subly](../%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/%EA%B0%9C%EC%9D%B8/Subly/README.md) | macOS 실시간 자막·번역 앱 실험의 작업 진입점 | paused | 2026-11-19 |
 | [Tripbox](../%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/%EA%B0%9C%EC%9D%B8/Tripbox/README.md) | 가고 싶은 곳 링크를 둘이 공유해 두면 AI가 일정과 근처 현지 맛집을 정리해 주는 iOS 여행 앱 | active | 2026-11-19 |
 | [WristNote](../%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/%EA%B0%9C%EC%9D%B8/WristNote/README.md) | Apple Watch 녹음과 온디바이스 전사·요약 앱의 작업 진입점 | shipped | 2026-11-19 |
@@ -38,7 +38,7 @@ status: active
 | 페이지 | 목적 | 상태 | 갱신일 |
 |---|---|---|---|
 | [학습](../%ED%95%99%EC%8A%B5/README.md) | 학습 활동 전체를 공부·아카이빙으로 연결하고 실습 세션 규칙을 정하는 허브 | active | 2026-10-14 |
-| [공부](../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/README.md) | 다시 읽고 이해를 쌓는 개인 학습 노트 허브 | active | 2026-11-20 |
+| [공부](../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/README.md) | 다시 읽고 이해를 쌓는 개인 학습 노트 허브 | active | 2026-12-06 |
 | [아카이빙](../%ED%95%99%EC%8A%B5/%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B9%99/README.md) | 비활성 학습 노트를 보존하는 아카이브 허브 | active | 2026-08-30 |
 | [작업노트](../%EC%9E%91%EC%97%85%EB%85%B8%ED%8A%B8/README.md) | 다음 작업의 AI를 위한 재현 가능한 작업 경험 허브 | active | 2026-11-19 |
 

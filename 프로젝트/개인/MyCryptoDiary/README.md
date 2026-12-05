@@ -9,7 +9,7 @@ aliases:
   - CoinPilot
   - SeedRun
 created: 2026-07-18
-updated: 2026-12-05
+updated: 2026-12-06
 slack_channel: 20-개인-my-crypto-diary
 repos:
   - "github.com/dbsghdz1/MyCryptoDiary"
@@ -223,6 +223,8 @@ iOS에서 TypeScript·React로 옮겨가며 만드는 **주력 프로젝트**다
 
 ## 배운 것
 
+- [소켓과 WebSocket](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/CS/%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC/%EC%86%8C%EC%BC%93%EA%B3%BC%20WebSocket.md): 거래소 시세가 어떻게 오는지 소켓부터 봤다. 연결은 OS가 맺고, WebSocket은 HTTP `Upgrade`로 시작해 101 뒤 같은 소켓으로 업비트가 먼저 보낸다. 시세는 binary 딱지를 단 JSON이라 `MarketTicker.tsx`가 `.text()`로 푼다. 비트코인 하나에 5초 45개 (2026-12-05)
+- [HTTP와 TCP/IP의 역할](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/CS/%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC/HTTP%EC%99%80%20TCP-IP%EC%9D%98%20%EC%97%AD%ED%95%A0.md): 업비트 API를 `curl -v`로 불러 TLS 인사를 봤다. 인증서를 내는 쪽은 서버뿐이고 믿을 기관 목록은 맥에 미리 있다 (2026-12-05)
 - [키와 스키마 설계](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/CS/%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4/%ED%82%A4%EC%99%80%20%EC%8A%A4%ED%82%A4%EB%A7%88%20%EC%84%A4%EA%B3%84.md): 한 사람에 코인이 여럿(1:N)이라 `holdings`를 따로 뒀다. 칸은 모든 줄에 같아서 코인을 칸이 아니라 줄로 쌓는다. FK가 PK에 어떻게 들어가는지로 1:1과 1:N, 식별과 비식별을 읽는다 (`src/shared/db/schema.ts`, 2026-12-05)
 - [서버 상태와 TanStack Query](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/React/%EC%84%9C%EB%B2%84%20%EC%83%81%ED%83%9C%EC%99%80%20TanStack%20Query.md): 값의 주인은 주소, 서버, 컴포넌트 셋이고 새로고침해도 남는지로 가른다. WebSocket은 서버가 아니라 연결 방식이라 시세의 출처는 업비트, 주인은 브라우저 `useState`다 (`MarketList.tsx`, 2026-12-05)
 - [Tailwind 레이아웃](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/%EC%96%B8%EC%96%B4/Tailwind%20%EB%A0%88%EC%9D%B4%EC%95%84%EC%9B%83.md): 반응형은 모양을 바꿀 자식들을 한 상자에 넣고 그 상자에 「몇 px부터 어느 방향」을 단다. 접두어 없는 클래스가 좁은 화면용이다. 높이도 폭과 같은 이유로 눌린다 (`54d0e66`, 2026-12-04)

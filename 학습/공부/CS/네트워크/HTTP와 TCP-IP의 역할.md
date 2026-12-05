@@ -4,10 +4,11 @@ area: CS
 audience: me
 status: active
 created: 2026-09-14
-updated: 2026-10-15
-aliases: [HTTP, HTTPS, 인증서, CA, HTTP/2, HTTP/3, QUIC, HPACK, QPACK, HOL, Head-of-line blocking, 멀티플렉싱]
+updated: 2026-12-06
+aliases: [HTTP, HTTPS, 인증서, CA, HTTP/2, HTTP/3, QUIC, HPACK, QPACK, HOL, Head-of-line blocking, 멀티플렉싱, TLS, SSL, Root Store, 루트 인증서]
 projects:
   - "약국맵"
+  - "MyCryptoDiary"
 ---
 
 # HTTP와 TCP/IP의 역할
@@ -18,7 +19,7 @@ projects:
 
 - **HTTP = 메서드·경로·헤더·상태 코드·본문**을 정하는 규약. Fastify 같은 서버는 TCP가 아니라 「TCP 포트에서 HTTP 요청을 받는 프로그램」이다 — `app.listen({ port: 3000 })`.
 - **3000번 포트에 듣는 프로그램이 없으면 HTTP 전에 TCP 연결이 거절된다.** 어느 층에서 실패했는지가 어디를 봐야 하는지를 정한다.
-- **HTTPS 인증서는 도메인과 공개키를 묶고, CA가 그 관계에 서명한다.** 브라우저는 기기의 Root Store에서 출발한 체인을 확인한다. 셀프 서명도 암호화는 되지만 신원을 믿을 근거가 없다.
+- **HTTPS 인증서는 도메인과 공개키를 묶고, CA가 그 관계에 서명한다.** 브라우저는 기기의 Root Store에서 출발한 체인을 확인한다. 셀프 서명도 암호화는 되지만 신원을 믿을 근거가 없다. 인증서를 내는 쪽은 보통 서버뿐이고, 믿을 기관 목록(Root Store)은 OS가 미리 넣어 둔다. 2026-12-05 맥에서 확인.
 - **각 버전은 앞 버전의 막힘(HOL) 하나를 푼다.** HTTP/2는 HTTP/1.1의 「응답은 순서대로」를, HTTP/3는 TCP의 「바이트는 순서대로」를 푼다. 위에 얹힌 HTTP의 뜻(메서드, 헤더, 상태 코드)은 그대로이고 아래 운반 방식만 바뀐다. 2026-10-15 실측으로 확인.
 
 | 버전 | 운반 | 패킷 하나가 사라지면 |
@@ -63,6 +64,18 @@ projects:
 - 내 비유: 인터넷은 상자를 던지는 택배다. UDP는 던지고 끝이고, TCP는 상자에 번호를 붙여 답장을 받고 안 온 것은 다시 보낸다. HTTP/2는 HTML과 CSS를 한 트럭에 섞어 TCP 기사에게 맡기는데, 기사는 번호 순서만 지킨다. HTTP/3는 파일마다 줄을 따로 세는 QUIC 기사로 바꿨다.
 - 근거: 위 실측(2026-10-15 실행), [RFC 9113 §4.1](https://www.rfc-editor.org/rfc/rfc9113) 프레임 형식, [RFC 7541 부록 A](https://www.rfc-editor.org/rfc/rfc7541) 정적 표, [RFC 9000 §2.1](https://www.rfc-editor.org/rfc/rfc9000) 스트림 ID, [Chrome 블로그](https://developer.chrome.com/blog/removing-push) 푸시 제거 (2026-10-15 확인)
 - 새로 생긴 궁금증: TLS 핸드셰이크는 왕복마다 무엇을 주고받는가? → N6의 62~63강.
+
+### 2026-12-05: https 연결에서 TLS 인사를 터미널로 보기
+
+- 궁금했던 것: [소켓과 WebSocket](%EC%86%8C%EC%BC%93%EA%B3%BC%20WebSocket.md) 실습 중 업비트 API를 `curl -v`로 부르자 `SSL connection using TLSv1.3` 줄이 보였다. 이게 무엇인지 터미널로 보고 싶었고, 나는 인증한 적이 없는데 내 인증서는 어떻게 준비돼 있는지 궁금했다. 맥락은 [MyCryptoDiary](../../../../%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/%EA%B0%9C%EC%9D%B8/MyCryptoDiary/README.md)가 부르는 업비트 API다.
+- 파고든 길: `curl -v https://api.upbit.com/v1/ticker?markets=KRW-BTC -o /dev/null`, `openssl s_client -showcerts`로 인증서 사슬, `security find-certificate`로 맥의 시스템 루트 목록, TLS를 모르는 평범한 TCP 서버에 `curl https://localhost:9998`로 걸어 서버가 받은 첫 바이트 보기.
+- 알게 된 것:
+  - **HTTPS는 HTTP에 TLS를 더한 것이고, TLS는 소켓 연결과 HTTP 사이에 낀다.** 순서는 TCP 연결(443) → Client hello → Server hello → Certificate → CERT verify → Finished, 그다음에야 `GET`이 암호에 싸여 간다. SSL은 옛 이름이라 curl도 둘을 섞어 쓴다.
+  - **인증서를 내는 쪽은 보통 서버뿐이다.** 내 쪽에 필요한 건 믿을 인증 기관 목록이고, 맥에 미리 들어 있다(시스템 루트 158개). 업비트 사슬은 `upbit.com` ← Amazon RSA 2048 M04 ← Amazon Root CA 1이고, 마지막이 그 목록에 있다. curl은 같은 용도의 목록을 `/etc/ssl/cert.pem` 파일로 따로 든다.
+  - **https로 걸면 소켓의 첫 바이트가 `GET`이 아니라 TLS 인사다.** 서버가 받은 319바이트가 `16 03 01 01 3a ...`로 시작했고(첫 `16`이 핸드셰이크 표시), 그 안에서 사이트 이름 `localhost`만 글자로 읽혔다. https여도 어느 사이트에 가는지는 중간에서 보일 수 있고, 주고받는 내용은 안 보인다.
+  - 서버가 나를 알아보는 건 TLS가 아니라 그 위 HTTP의 로그인 쿠키다.
+- 근거: 이 세션 실측. `subject: CN=upbit.com`, `issuer: O=Amazon; CN=Amazon RSA 2048 M04`, `SSL certificate verify ok.`
+- 출처: Claude 대화, 2026-12-05
 
 ## 참고 자료
 
