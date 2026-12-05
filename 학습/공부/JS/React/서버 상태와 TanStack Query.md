@@ -4,9 +4,10 @@ area: JS
 audience: me
 status: active
 created: 2026-09-08
-updated: 2026-09-13
+updated: 2026-12-05
 projects:
   - "약국맵"
+  - "MyCryptoDiary"
 ---
 
 # 서버 상태와 TanStack Query
@@ -103,6 +104,16 @@ JSX의 `onClick={fn()}`과 **완전히 같은 실수**다. 라이브러리가 "�
 - **증명된 것**: *"`src/main.tsx:68`의 `staleTime: 60000`을 지우면 `/api/pharmacies`가 몇 줄 뜨나"*에 **1줄, 그리고 이유까지** 스스로 답했다 — *"받아온 지 1분 이내라 최신으로 치는데, 0이면 한 번 더 부른다"*. 어제 배운 **`dehydrate`가 데이터와 함께 「받은 시각」을 보낸다**가 남아 있어서 나온 답이다
 - **측정은 아직 안 했다** — 예측만 적고 멈췄다. `npm run build && node server/main.js` 후 Network 탭에서 세는 것이 다음 세션 첫 조각
 - 근거: `src/main.tsx:68`, `server/main.js:37`(`prefetchQuery`)·`:43`(`dehydrate`)
+
+### 2026-12-05: 상태의 세 주인과 WebSocket (MyCryptoDiary 설계 점검)
+
+- 맥락: [MyCryptoDiary](../../../../%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/%EA%B0%9C%EC%9D%B8/MyCryptoDiary/README.md) 거래소 화면에서 바뀌는 값마다 주인을 짐작하고 확인했다. 8개 중 6개를 맞혔다.
+- 값을 들고 있을 수 있는 곳은 셋이다: 주소(`?market=`, `?range=`), 서버(DB에서 꺼내 props로 내려 줌, 보유 현금), 컴포넌트 `useState`(검색어는 `MarketList`, 매수/매도 탭은 `OrderPanel`, 주문 금액과 체결 메시지는 `BuyForm`).
+- 가르는 기준은 **새로고침해도 남는가**다. 차트 기간을 컴포넌트 상태로 짐작했다가, 1주로 바꾸고 새로고침해도 남는 것을 보고 주소가 주인임을 알았다. 서버 컴포넌트 `ExchangePage`가 주소의 `range`를 읽어 그 기간의 캔들을 받아 온다.
+- 실시간 시세는 서버로 짐작했는데 반만 맞았다. 처음 값은 서버가 props(`initialTickers`)로 주고, 그 뒤로는 브라우저가 업비트에 직접 WebSocket으로 붙어 받은 메시지를 `useState`에 넣는다. Network 탭에서 페이지 요청 58개가 3초에 끝난 뒤 늘지 않았고, Socket 필터에 업비트 주소 두 줄과 계속 쌓이는 Messages가 보였다.
+- 두 줄인 이유는 `MarketList`와 `MarketTicker`가 각자 연결을 열어서다. 비트코인 가격 하나에 주인이 둘이다. 연결을 하나로 모으는 일은 MyCryptoDiary 이슈 #22에 있다.
+- **WebSocket은 서버가 아니라 연결 방식이다.** HTTP는 물을 때마다 한 번 답하고 끝나고, WebSocket은 연결을 열어 둔 채 서버가 계속 밀어 준다. 반대편 서버는 우리 Next 서버가 아니라 업비트다. 그래서 「값의 출처」(업비트)와 「값의 주인」(브라우저의 `useState`)을 나눠 봐야 한다. 보유 현금은 출처가 DB이고 바뀌려면 우리 서버가 페이지를 다시 그려야 하지만(`refresh()`), 시세는 컴포넌트가 스스로 고친다.
+- 근거: MyCryptoDiary `src/widgets/market-list/ui/MarketList.tsx`(`useState`, `new WebSocket`), `src/widgets/market-ticker/ui/MarketTicker.tsx`, `src/_pages/exchange/ui/ExchangePage.tsx`(`searchParams`, `getCandles`).
 
 ## 막힌 것
 
