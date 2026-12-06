@@ -99,6 +99,18 @@ div  flex h-screen                    가로로 둘을 놓고 높이는 화면�
   - `fixed` 탭은 본문 위에 떠서 본문 끝을 가린다. `main`에 `pb-22`(탭 64px + 원래 24px)를 주고 `md:pb-6`으로 넓은 화면은 되돌렸다(CodeRabbit Major 지적)
 - 근거: MyCryptoDiary `13be8e6`, `0612f5f`, PR #44, `src/widgets/app-shell/ui/BottomTab.tsx`
 
+### 2026-12-06: 거래소와 내 자산을 좁은 화면에 맞추기
+- 궁금했던 것: 쌓기는 했는데 목록과 시세 사이에 왜 `gap`이 안 생기나. 1024~1279px에서 주문 칸이 차트 밑으로 가면 스크롤하는 만큼 목록도 길어질 수 없나. 내 자산 요약은 열 수를 정한다는 게 무엇인가
+- 알게 된 것:
+  - `flex-col lg:flex`로 쓰면 좁을 때 `flex`가 없어 보통 상자가 되고, `gap`도 `flex-col`도 아무 일도 안 한다. `flex`는 모든 폭에 두고 방향만 `flex-col lg:flex-row`로 바꾼다
+  - `h-full`이 바깥 상자를 화면 한 높이로 못 박으면 목록도 그 높이에서 멈춘다. 고정을 풀면 가로로 선 형제는 가장 긴 형제에 맞춰 늘어나는데(`stretch`), 코인 200개 목록이 제일 길어서 오른쪽이 목록을 따라간다. 목록을 `absolute inset-0` 상자에 넣으면 부모 크기 계산에서 빠지고, 목록 칸(`relative`)은 오른쪽 칸 높이로 늘어난다
+  - `stretch`는 높이를 정하지 않은 자식에만 일어난다. 좁을 때 쓰는 `h-80`을 넓을 때 `lg:h-auto`로 풀어야 한다
+  - `grid-cols-2 md:grid-cols-3 xl:grid-cols-5`: 열 수만 정하면 자식이 코드 순서대로 채워지고 줄이 차면 다음 줄로 간다. `flex`는 방향, `grid`는 열 수
+  - 한글은 글자 사이 어디서든 줄바꿈된다. 눌린 칸이 한 글자 폭까지 줄어 「거 / 래 / 소」가 된다. `whitespace-nowrap`으로 막으면 칸끼리 붙을 수 있어서, 남는 자리를 만들어 줘야 틈이 생긴다(`w-full` 표는 남는 폭을 칸마다 나눈다)
+  - 표의 칸은 `th`와 `td`를 둘 다 숨기고, 되살릴 때는 `md:table-cell`. `md:flex`로 살리면 표 칸이 아니게 되어 줄이 어긋난다
+  - `hidden`은 화면 읽기 프로그램에서도 지운다. 눈에서만 숨기려면 `sr-only md:not-sr-only`
+- 근거: MyCryptoDiary PR #47(`160f974`, `322237f`, `f2bcdcb`), PR #48(`c7f7b78`, `5816130`, `e4c36c4`), `src/_pages/exchange/ui/ExchangePage.tsx`, `src/_pages/portfolio/ui/PortfolioPage.tsx`
+
 ## 막힌 것
 
 - ~~폭이 넓은 내용(차트, 표)이 본문에 들어오면 이 틀이 어떻게 깨지는가~~ 2026-12-04에 1000px 남짓에서 가운데 칸이 눌려 깨졌고 반응형으로 풀었다(위 기록)

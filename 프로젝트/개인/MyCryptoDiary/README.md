@@ -223,6 +223,7 @@ iOS에서 TypeScript·React로 옮겨가며 만드는 **주력 프로젝트**다
 
 ## 배운 것
 
+- [Tailwind 레이아웃](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/%EC%96%B8%EC%96%B4/Tailwind%20%EB%A0%88%EC%9D%B4%EC%95%84%EC%9B%83.md): `gap`과 `flex-col`은 `flex` 없이 동작하지 않는다. `absolute`는 부모 높이 계산에서 빠져서 목록이 형제 높이를 따라간다. `grid-cols-*`는 열 수만 정하면 칸이 알아서 채워지고, 표 칸은 되살릴 때 `table-cell` (`322237f`, `c7f7b78`, 2026-12-06)
 - [JavaScript 기초 문법](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/%EC%96%B8%EC%96%B4/JavaScript%20%EA%B8%B0%EC%B4%88%20%EB%AC%B8%EB%B2%95.md): `in`은 프로토타입에서 물려받은 키(`toString`)도 `true`다. 자기 키만 보려면 `Object.hasOwn` (`efca5ee`, 2026-12-06)
 - [TypeScript 타입 시스템](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/%EC%96%B8%EC%96%B4/TypeScript%20%ED%83%80%EC%9E%85%20%EC%8B%9C%EC%8A%A4%ED%85%9C.md): `as`는 검사가 아니라 약속이라 틀린 검사를 덮는다. 타입 술어는 약속을 검사 함수에 붙인다 (PR #41, 2026-12-06)
 - [Tailwind 레이아웃](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/%EC%96%B8%EC%96%B4/Tailwind%20%EB%A0%88%EC%9D%B4%EC%95%84%EC%9B%83.md): 사이드바와 아래 탭을 둘 다 두고 `hidden md:flex`와 `md:hidden`으로 고른다. JS로 폭을 나누면 서버가 폭을 몰라 깜빡인다 (`13be8e6`, 2026-12-06)
