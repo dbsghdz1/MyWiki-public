@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-08-28
-updated: 2026-12-04
+updated: 2026-12-08
 ---
 
 # App Store 심사 이력 — 한능검 정복
@@ -291,3 +291,17 @@ Play Console의 새 앱 양식에 기존 입력명 「한능검 기출」과 기
 - 지뢰: `fastlane ios upload_ipa`가 실패로 끝났는데 altool 출력은 `UPLOAD SUCCEEDED with no errors`였다. Xcode 27.2 altool이 `Failed to create URL for 'CDUploaderStateInfoResumeFilePath'` ERROR 줄을 남기고, fastlane 2.237이 그 줄을 실패로 본다. 2분 뒤 빌드가 `VALID`였다. 다시 올리지 않는다. [fastlane 로컬 실행 환경](../../../%EC%9E%91%EC%97%85%EB%85%B8%ED%8A%B8/%EB%8F%84%EA%B5%AC/fastlane%20%EB%A1%9C%EC%BB%AC%20%EC%8B%A4%ED%96%89%20%ED%99%98%EA%B2%BD.md)
 - 개인정보: App Privacy(사용 데이터 > 제품 상호작용, 구매 > 구매 내역, 목적 분석, 사용자와 연결 안 됨, 추적 안 함)와 Notion 개인정보처리방침(개정안 `store/개인정보처리방침_2.4.0_개정안.md`)은 Aside 브라우저에 로그인이 없어 홍이 직접 했다. App Privacy는 공개 API로 확인할 수 없다. Notion은 제출 직후에도 등록 주소의 공개 내용이 8월 30일 판이었다(Notion 공개 API `loadPageChunk`, 가장 늦은 블록 수정 08-30 00:31 KST). 홍 지시(「일단 제출해」)로 그대로 제출했고 다시 확인한다. [남은 것](%ED%9A%8C%EB%8F%85%EA%B3%BC%2081%ED%9A%8C%202026-12-04.md#남은-것)
 - 제출: `web/scripts/release-2.4.0.sh`(이미 올린 빌드는 건너뛰고 `VALID`를 확인한 뒤 `fastlane ios submit`, 끝나면 상태와 세트별 스크린샷 장수 출력). 2.3.6 때와 달리 auto 모드 분류기에 막히지 않아 에이전트가 직접 돌렸다. 업로드 건너뜀부터 제출까지 약 1분 30초.
+
+## Google Play 프로덕션 준비 2026-12-08
+
+Play Console에서 본 상태다. Alpha 트랙에는 시험판 2.3.7(21)이 11월 28일 게시돼 2.3.6(19)을 대체했고, 테스터는 도플리 44명, 국가는 대한민국이다. 12월 7일(월) 17:35 KST에 프로덕션 액세스를 신청해 검토 중이다. 콘솔 안내로는 보통 7일 이내이고 결과는 계정 소유자 메일로 온다. 프로덕션 트랙은 비활성이다. 21번 게시와 이 신청은 위키에 기록이 없던 일이라 콘솔 화면으로만 확인했다. [앱 대시보드](https://play.google.com/console/u/1/developers/8659976242606546267/app/4972810417107330608/app-dashboard)
+
+홍의 「너가 해줘」에 따라 승인 전에 할 수 있는 준비를 마쳤다. 근거: Play Console의 일회성 제품, 수익 창출 설정, 스토어 등록정보, 데이터 보안, 라이선스 테스트, 연결된 개발자 계정 화면과 Claude 대화, 2026-12-08. 지뢰는 [작업노트](../../../%EC%9E%91%EC%97%85%EB%85%B8%ED%8A%B8/AppStore/Google%20Play%20%EA%B0%9C%EB%B0%9C%EC%9E%90%20%EA%B3%84%EC%A0%95.md#2026-12-08-일회성-상품-등록과-출시-전-설정).
+
+- 일회성 상품 `com.hong.hangeom.full`을 만들고 활성화했다. 이름 「해설, 요약 노트, 예상 모의고사 잠금해제」, 구매 옵션 `unlock`(구입, 이전 버전과 호환), 174개 지역, 한국 6,600원, 미국 4.99달러. 앱의 `HangeomStorePlugin`은 구매 옵션 목록의 첫 항목을 쓰므로 이 구성과 맞는다.
+- Play 결제 공개키를 프로젝트 `store/google-play/play-billing-public-key.txt`에 저장했고(2048비트 RSA로 해석 확인), 정식 서명 스크립트 `tools/android-sign-release.sh`를 만들었다. `android-release.sh signed`를 부르며 키 비밀번호는 홍이 입력한다.
+- 스토어 등록정보는 iOS 2.4.0 설명을 기준으로 Android 문장(기기를 바꾸면 기록이 옮겨지지 않음, Google Play 계정으로 구매 복원)을 넣은 정식 문구를 초안으로만 저장했다. 게시 중인 것은 시험판 설명이다.
+- 데이터 보안은 앱 활동 > 앱 상호작용, 금융 정보 > 구매 내역(수집, 공유 안 함, 필수, 애널리틱스, 전송 중 암호화, 계정 없음)으로 초안만 저장했다. iOS App Privacy와 같은 범위다. 게시 중인 신고는 「수집 없음」이며 시험판은 집계가 꺼져 있어 맞다.
+- 라이선스 테스터로 홍의 Google 계정 두 개를 담은 「홍 결제 시험」 목록을 지정했다.
+- 15% 서비스 수수료: 계정 그룹 hon9를 hon9 하나로 만들고(DevMean은 팀 계정이라 넣지 않음, 홍 결정) 약관을 수락해 등록했다.
+- 남은 것: Notion 개인정보처리방침이 여전히 8월 30일 판이다(수집 없음, 유료 다운로드). Aside 브라우저에 그 Notion 작업공간 로그인이 없고 Notion 연결도 페이지에 접근하지 못해 홍이 개정안으로 바꾼다. 그다음 홍의 정식 서명, 내부 테스트 결제 확인, 승인 뒤 초안 확정과 프로덕션 제출(직전 홍 확인) 순서다. 지금 코드에는 12월 8일 새벽의 앱 피드백 반영분(문항 바로 가기, D-Day 선택, 모의고사 화면)이 들어 있어 Android 첫 정식 빌드에 함께 들어간다.

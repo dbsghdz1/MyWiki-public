@@ -6,8 +6,9 @@ area: 도구
 audience: ai
 status: active
 created: 2026-09-11
-updated: 2026-09-27
+updated: 2026-12-08
 projects:
+  - "한능검"
   - "오늘 본 장면"
   - "논문표"
   - "HSW"
@@ -218,3 +219,13 @@ DOM에 노드를 직접 꽂지 않은 이유: 에디터가 내부 상태를 따�
   4. **`page.getByRole`은 없다**(`not a function`). `snapshot()` 트리에서 `textbox "이름" [ref=e245]`를 정규식으로 뽑아 `page.locator('e245')`로 쓴다. 스냅숏마다 ref가 바뀌므로 매 동작 전에 다시 뽑는다. `snapshot(page, {selector: '[role="dialog"]'})`는 유튜브 대화상자에서 빈 트리를 돌려줬다.
   5. launchd(`com.hong.shorts-uploader`, PATH에 `(로컬 경로)`)에서 `aside repl`이 그대로 돈다 — Aside 앱이 떠 있기만 하면 된다.
 - 근거: 첫 무인 게시 2026-09-27 01:00 https://youtube.com/shorts/9RyhIsaKIyk · Aside CLI 1.26.916.1741 · 데몬 1.26.926.2148
+
+### 2026-12-08 Play Console 양식을 REPL로 채우며
+- 맥락: [한능검](../../%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/%EA%B0%9C%EC%9D%B8/%ED%95%9C%EB%8A%A5%EA%B2%80/README.md) Android 출시 준비(일회성 상품, 데이터 보안, 라이선스 테스터, 15% 수수료). [콘솔 쪽 사실](../AppStore/Google%20Play%20%EA%B0%9C%EB%B0%9C%EC%9E%90%20%EA%B3%84%EC%A0%95.md#2026-12-08-일회성-상품-등록과-출시-전-설정)
+- 배운 것:
+  1. **Material 체크박스는 snapshot ref로 누르면 옆 항목에 들어갈 수 있다.** 데이터 보안 질문 창에서 「애널리틱스」의 ref를 눌렀는데 바로 위 「개발자 커뮤니케이션」이 체크됐다(저장 전 검증에서 잡음). `<label>`이 숨은 input과 연결돼 있지 않아 `getByText` 클릭으로도 바뀌지 않는다. 대화상자 안 `material-checkbox, material-radio` 가운데 첫 줄 라벨이 정확히 같은 것을 `page.evaluate`로 찾아 `input.click()`하고, 체크된 라벨 집합이 기대값과 정확히 같을 때만 저장 버튼을 눌렀다.
+  2. **CLI 2.26.1207에서는 `page.getByRole`이 된다**(위 09-27 4번과 다름). `locator.or`는 없고(`not a function`), `evaluateAll`에 `:visible` 선택자를 넣으면 `DOMException`이 난다. `locator.filter({ visible: true })`는 된다.
+  3. **펼침 구역이 하나씩만 열리는 화면**(데이터 보안의 데이터 유형 단계)에서는 앞 구역이 닫히며 체크 상태가 트리에서 사라진다. 닫힌 구역은 「데이터 유형 5개 중 1개 선택됨」 같은 요약 문구로 확인한다.
+  4. **마우스를 올려야 생기는 버튼**(가격 표의 「이 가격 수정」)은 `hover()` 뒤에 찾는다. 가상 스크롤 표는 화면 밖 행이 숨겨져 `nth()`가 실패하므로 검색칸으로 행을 줄이고 `filter({ visible: true })`로 고른다.
+  5. 호출이 끝나면 탭이 닫히므로 여러 단계 양식은 호출마다 처음부터 다시 채웠다. 최종 저장 전 호출은 상태만 출력하고, 「제출 중...」이 보인 채 끝난 호출은 다음 호출에서 목록을 다시 열어 저장 여부를 확인했다.
+- 근거: Aside CLI 2.26.1207.418, Play Console 화면, 2026-12-08
