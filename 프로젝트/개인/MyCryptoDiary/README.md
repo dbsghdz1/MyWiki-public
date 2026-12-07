@@ -9,7 +9,7 @@ aliases:
   - CoinPilot
   - SeedRun
 created: 2026-07-18
-updated: 2026-12-06
+updated: 2026-12-08
 slack_channel: 20-개인-my-crypto-diary
 repos:
   - "github.com/dbsghdz1/MyCryptoDiary"
