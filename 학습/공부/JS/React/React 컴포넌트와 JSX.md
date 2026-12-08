@@ -4,7 +4,7 @@ area: JS
 audience: me
 status: active
 created: 2026-09-08
-updated: 2026-11-18
+updated: 2026-12-09
 projects:
   - "약국맵"
   - "MyCryptoDiary"
@@ -96,6 +96,12 @@ function App() {
 `useEffect`는 화면을 그린 **뒤에** 할 일이고, `return`하는 함수는 「치울 일」이다. StrictMode는 개발 모드에서만 `setup → cleanup → setup`을 돌린다. (2026-09-23 분리)
 
 ## 기록
+
+### 2026-12-09: 컴포넌트의 첫 인자는 props 객체 전체다 (MyCryptoDiary #22)
+
+- `TickerSeed(initial: TickerMap)`로 썼다가 `({ initial }: TickerSeedProps)`로 고쳤다. React는 컴포넌트를 `TickerSeed({ initial: ... })`처럼 객체 하나를 넘겨 부르므로, `initial` 자리에 받는 것은 `{ initial }` 객체다
+- 타입 검사가 못 잡았다. `TickerMap`이 `Record<string, Ticker>`라서 props 객체도 그 모양으로 통과한다. 틀린 줄이 에러가 아니라 이상한 동작으로 나타날 수 있다는 예다. 11-18의 「타입은 props 객체 전체에 붙는다」와 같은 원리다
+- 근거: MyCryptoDiary `be85fc6`, `src/entities/market/ui/TickerSeed.tsx`, PR #78
 
 ### 2026-11-18: 빈 `src/`에서 첫 컴포넌트를 치며 막힌 자리
 - 궁금했던 것: [MyCryptoDiary](../../../../%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/%EA%B0%9C%EC%9D%B8/MyCryptoDiary/README.md)의 화면 틀 `AppShell`을 아홉 단계로 직접 쳤다. 에러 문구가 아니라 「뭐가 틀린 거지」에서 멈춘 자리만 적는다

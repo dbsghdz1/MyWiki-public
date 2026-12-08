@@ -4,7 +4,7 @@ area: JS
 audience: me
 status: active
 created: 2026-08-18
-updated: 2026-12-06
+updated: 2026-12-09
 aliases: [JS 문법, 객체 리터럴, 구조 분해, destructuring]
 projects:
   - "MyCryptoDiary"
@@ -86,6 +86,14 @@ false · 0 · "" · null · undefined · NaN
 `bigint` 나눗셈·`number`와의 경계는 [bigint와 정수 연산](bigint%EC%99%80%20%EC%A0%95%EC%88%98%20%EC%97%B0%EC%82%B0.md)으로 분리했다 (2026-09-16).
 
 ## 기록
+
+### 2026-12-09: 정의와 부르기, return 객체의 메서드, 두 시점 (MyCryptoDiary #22)
+
+- 정의와 부르기: `seed(initial) {`는 정의(괄호 뒤에 `{`)이고 `store.seed(값);`은 부르기다. 둘이 닮아 헷갈려서 구현 쪽 파라미터에도 타입을 적기로 했다 (`8484ba5`)
+- `tickerStore.seed`가 어디서 오는지 검색으로 혼자 찾았다. `createTickerStore`가 돌려준 객체 안의 메서드다. 함수가 객체를 `return`하면 그 객체의 메서드를 밖에서 `store.seed`처럼 부른다 (`db56eca`)
+- `handlers`: connection이 `handlers.onTicker`를 부르면 store 안의 함수 몸통이 실행된다. `console.log`로 확인했다. `[connection] onmessage` 바로 다음 줄에 `[store] onTicker`가 찍힌다. 함수를 값으로 넘겨 두면 받은 쪽이 나중에 부른다
+- 아직 남은 어려움: `createX`는 한 번 돌고 return하고 끝나는 「준비할 때」, 그 뒤 `onmessage`, `flush`, `subscribe`가 따로 불리는 「사건이 생길 때」로 한 함수가 두 시점에 나뉘어 도는 것. 코드 위에서 아래로 읽으면 한 번에 도는 것처럼 보인다
+- 근거: MyCryptoDiary `src/entities/market/api/tickerConnection.ts`, `src/entities/market/model/tickerStore.ts`, PR #77
 
 ### 2026-12-06 — `in`은 물려받은 키도 본다 (MyCryptoDiary #40)
 

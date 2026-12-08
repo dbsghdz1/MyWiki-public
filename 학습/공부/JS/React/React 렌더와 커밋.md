@@ -4,7 +4,7 @@ area: JS
 audience: me
 status: active
 created: 2026-12-03
-updated: 2026-12-04
+updated: 2026-12-09
 aliases: [render, commit, memo, React.memo, Profiler, 리렌더, useDeferredValue, Rules of Hooks]
 projects:
   - "MyCryptoDiary"
@@ -50,6 +50,13 @@ const MarketRow = memo(function MarketRow({ item, ticker }: MarketRowProps) {
 - Xcode의 Instruments(Time Profiler)와 같은 자리다.
 
 ## 기록
+
+### 2026-12-09: 시세를 React 밖 저장소로 옮기고 `useSyncExternalStore`로 구독했다 (#22)
+
+- 개념: 컴포넌트마다 소켓을 열던 것을 React 밖 저장소 하나가 받고, 컴포넌트는 `useSyncExternalStore`로 읽는다. 구독자가 0에서 1이 되면 연결을 열고 1에서 0이 되면 닫는다. Context는 #60 테스트 때문에 고르지 않았다
+- `onChange`: 구독하는 쪽이 만들어 넘기는 함수다. `useSyncExternalStore`에서는 React가 만든다. 저장소는 값이 바뀌면 `onChange()`만 부르고, 값은 넘기지 않는다. React가 알림을 받으면 `getSnapshot`을 불러 새 값을 꺼낸다. RxSwift의 `subscribe(onNext)`는 값을 받지만 이것은 알림만 받고 값은 따로 꺼낸다는 점이 다르다
+- 측정 (30초, CPU 4배, 같은 녹화): 열린 WebSocket 2개 → 1개, 30초 커밋 186 → 152, 커밋 p50 1.2 → 1.3ms, p95 2.3 → 2.8ms, 합계 300 → 290ms, INP 24 → 24ms. 성능은 바꾸는 이유가 아니었다. 연결 수를 줄이고 구조를 바꾼 것이고 숫자는 거의 같았다
+- 근거: MyCryptoDiary `b72f630`(목록 구독), `3c2fafb`(현재가 구독), `da741bd`, `measurements/before-22.json`, `after-22.json`, PR #75부터 #78
 
 ### 2026-12-04 — 검색 거르기를 `useDeferredValue`로 미뤘다 (#21)
 

@@ -4,7 +4,7 @@ area: JS
 audience: me
 status: active
 created: 2026-08-18
-updated: 2026-12-06
+updated: 2026-12-09
 aliases: [타입 소거, type erasure, 컴파일 타임 런타임, 판별 유니온, discriminated union, Record, 리터럴 넓어짐]
 projects:
   - "MyCryptoDiary"
@@ -72,6 +72,12 @@ import type { UpbitTicker } from './types';
 타입만 가져올 때 쓴다. "컴파일 때만 필요하다"고 명시하는 것이라 **빌드 결과에서 이 import 줄 자체가 지워진다**. 값(함수·상수)을 가져올 땐 그냥 `import`.
 
 ## 기록
+
+### 2026-12-09: `JSON.parse`는 `any`라서 zod로 검사한다 (MyCryptoDiary #22)
+
+- 홍이 먼저 의심했다: 업비트 메시지를 `JSON.parse`해서 `Ticker`로 쓰면 `{}`가 와도 통과하지 않나. 맞다. `JSON.parse`의 반환 타입은 `any`라 어디에 대입해도 컴파일러가 막지 않는다. 타입은 실행하면 지워지므로 실제 값은 검사하지 않는다
+- 그래서 `parseTickerMessage(raw: string): Ticker | null`을 두고 안에서 zod로 모양을 검사했다. 모양이 맞으면 `Ticker`, 아니면 `null`이라 받는 쪽은 `null`만 거르면 된다. `as Ticker`로 덮는 것과 달리 검사가 실제로 돈다
+- 근거: MyCryptoDiary `f02e3db`, `src/entities/market/model/parseTickerMessage.ts`, PR #76
 
 ### 2026-12-06: `as`는 검사가 아니라 약속이다 (MyCryptoDiary #40)
 
