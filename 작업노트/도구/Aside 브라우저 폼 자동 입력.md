@@ -6,7 +6,7 @@ area: 도구
 audience: ai
 status: active
 created: 2026-09-11
-updated: 2026-12-08
+updated: 2026-12-09
 projects:
   - "한능검"
   - "오늘 본 장면"
@@ -229,3 +229,13 @@ DOM에 노드를 직접 꽂지 않은 이유: 에디터가 내부 상태를 따�
   4. **마우스를 올려야 생기는 버튼**(가격 표의 「이 가격 수정」)은 `hover()` 뒤에 찾는다. 가상 스크롤 표는 화면 밖 행이 숨겨져 `nth()`가 실패하므로 검색칸으로 행을 줄이고 `filter({ visible: true })`로 고른다.
   5. 호출이 끝나면 탭이 닫히므로 여러 단계 양식은 호출마다 처음부터 다시 채웠다. 최종 저장 전 호출은 상태만 출력하고, 「제출 중...」이 보인 채 끝난 호출은 다음 호출에서 목록을 다시 열어 저장 여부를 확인했다.
 - 근거: Aside CLI 2.26.1207.418, Play Console 화면, 2026-12-08
+
+### 2026-12-09 34MB AAB 업로드와 팝업 로그인
+- 맥락: [한능검](../../%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/%EA%B0%9C%EC%9D%B8/%ED%95%9C%EB%8A%A5%EA%B2%80/README.md) Android 정식 버전을 Play Console에 올리며. [콘솔 쪽 사실](../AppStore/Google%20Play%20%EA%B0%9C%EB%B0%9C%EC%9E%90%20%EA%B3%84%EC%A0%95.md#2026-12-09-프로덕션-액세스-승인과-첫-정식-버전-제출)
+- 배운 것:
+  1. **CLI 2.26.1207에서도 세션 폴더 밖 파일은 못 올린다.** `setInputFiles('/절대/경로')`는 `escapes the session directory`, `fs.copyFile('/절대/경로', ...)`는 `Path escapes Project and session roots`로 거부된다. 셸의 현재 폴더에 있는 파일을 상대 경로로 주면 에러 없이 **0바이트 File**이 들어간다(09-26 1번과 같은 증상).
+  2. **되는 방법**: 셸에서 `aside repl --file up.js &`로 띄우고 `ls -t (로컬 경로) | head -1`로 새 세션 폴더를 찾아 `app.aab.part`로 복사한 뒤 `mv`로 이름을 바꾼다. JS는 `fs.stat('app.aab').size`가 기대 크기가 될 때까지 0.5초씩 기다렸다가 `setInputFiles('app.aab')`한다. 34MB AAB가 업로드와 처리까지 37초였고 120초 제한 안에 출시 노트 입력과 임시 저장까지 끝났다. 끝난 뒤 복사본은 지운다.
+  3. **Claude Code 안전 검사**는 `rm -f "$SESS/$new/app.aab"`처럼 변수가 비면 루트가 될 수 있는 삭제를 막는다(명령 전체가 실행되지 않음). `"${SESS:?}/${new:?}/app.aab"`로 쓴다.
+  4. **OAuth 팝업은 `tabs`에 자동으로 들어오지 않는다.** `listBrowserTabs()`에서 `accounts.google.com` 주소를 찾아 `attachBrowserTab(targetId)`로 붙는다. 붙은 탭에서는 `getByRole`이 실패해 snapshot ref로 눌렀다. 동작 바로 뒤의 `sleep()`은 REPL이 건너뛰므로(「Skipped sleep」) 실제로 기다릴 때는 `new Promise(r => setTimeout(r, ms))`를 쓴다.
+  5. Notion을 Google 계정으로 로그인하는 흐름은 계정을 고른 뒤 팝업이 닫혀도 Notion이 `/login`에 머물렀다. 원인은 못 찾았고 이 경로로 Notion 편집은 아직 못 한다.
+- 근거: Aside CLI 2.26.1207.418, 2026-12-09
