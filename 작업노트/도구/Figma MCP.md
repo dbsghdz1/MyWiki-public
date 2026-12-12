@@ -6,7 +6,7 @@ area: 도구
 audience: ai
 status: active
 created: 2026-09-04
-updated: 2026-10-17
+updated: 2026-12-12
 projects:
   - "보험찾개냥"
   - "약국맵"
@@ -31,6 +31,18 @@ projects:
 - **`get_screenshot`은 프레임 크기가 아니라 그림자까지 포함한 크기를 준다.** 응답의 `original_width/height`가 프레임보다 큰 만큼이 좌우·상하 대칭 패딩이다(예: 374px 프레임 → 430px). 다른 배경에 합성할 때 **`(original - frame)/2`를 빼야** 좌표가 맞는다. `contentsOnly: true`로 떠도 패딩은 남는다.
 - **`upload_assets`는 2단계다.** `count`·`nodeIds`로 업로드 URL을 받고 → 그 URL에 `curl -F "file=@...;filename=...;type=image/png"`로 POST하면 그 노드의 이미지 fill로 바로 꽂힌다(응답에 `placedOnNodeId`). 같은 노드에 다시 올리면 fill이 교체되므로 **배경 이미지를 갈아끼우는 데 쓸 수 있다** — 위에 얹은 레이어는 그대로 남는다.
 - **`node.query()`의 속성값에 공백이 있으면 안 잡힌다.** `query('FRAME[name=3D slots]')`가 `null`을 돌려줘 `children.find(c => c.name === '...')`로 바꿔야 했다.
+
+## Aside REPL로 Plugin API를 돌릴 때
+
+2026-12-12에 Figma MCP 대신 Aside REPL로 Figma 웹 편집기를 열고 `page.evaluate` 안에서 Plugin API를 돌려 가로 1920×1080 문서 16쪽을 만들며 확인한 것이다. 같은 Plugin API라 위 핵심 정리도 그대로 적용된다.
+
+- **한글 문단은 Figma가 글자 단위로 끊는다.** 고정 너비 텍스트에 한글을 넣으면 「했습니」와 「다.」 사이처럼 낱말 중간에서 줄이 바뀐다. 낱말 단위로 끊는 설정은 찾지 못했다. 그래서 숨긴 측정용 텍스트 노드(`textAutoResize = 'WIDTH_AND_HEIGHT'`)에 같은 글꼴과 크기로 후보 줄을 넣어 `width`를 재고, 넘치기 직전 낱말 경계에 `\n`을 넣은 문자열을 `characters`로 줬다. 굵은 구간이 있으면 측정 노드에도 `setRangeFontName`을 똑같이 걸어야 너비가 맞는다. 마지막 줄에 낱말 하나만 남으면 앞줄에서 한 낱말을 내려 준다.
+- **손으로 넣은 줄바꿈은 너비를 미리 알아야 한다.** 카드를 `layoutSizingHorizontal = 'FILL'`로 두고 그 안의 글을 재면 만들 당시의 좁은 너비로 계산돼 줄이 일찍 끊겼다. 카드 너비를 숫자로 계산해 고정으로 주니 맞았다. 글을 고치면 줄바꿈도 다시 계산해야 하므로 이 사실을 사람에게 알린다.
+- **`createImage` 직후 `exportAsync`를 부르면 이미지 자리가 흰색으로 찍힌다.** 다시 열어 보면 저장된 fill은 정상이고 내보낸 그림만 비어 있었다. `image.getSizeAsync()`를 모두 기다린 뒤 0.9초 쉬고 내보내니 정상으로 나왔다. 해석: 디코딩이 끝나기 전에 내보내기가 돈 것으로 보인다.
+- **REPL 한 번은 120초까지다.** 프레임을 만들고 1280폭 JPG로 내보내는 일은 저장 대기 8초를 넣으면 한 번에 3~5쪽이 한계였다. 쪽마다 스크립트를 나누고, 공통 도우미 파일과 합쳐 실행하는 작은 실행기를 두면 한 쪽만 다시 만들기 쉽다.
+- **다시 만들 때 프레임 id가 바뀐다.** 같은 이름의 옛 프레임을 지우고 새로 만드는 방식이라서다. 문서에는 쪽별 링크 대신 섹션 링크를 적는다.
+- **마지막 확인은 파일을 다시 열어서 한다.** 새 스크립트로 프레임 수, 그라데이션 fill이 있는 노드 수, `hasMissingFont`, 프레임 밖으로 나간 텍스트(`absoluteBoundingBox` 비교), 쓰면 안 되는 기호를 한 번에 세고, 쪽마다 640폭으로 내보내 한 장에 모아 본다.
+- 근거: 2026-12-12 Claude Code 세션의 실행 결과와 내보낸 그림.
 
 ## 기록
 
