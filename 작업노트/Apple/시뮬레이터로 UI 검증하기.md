@@ -161,4 +161,3 @@ xcrun simctl status_bar "$D" override   --time "9:41" --cellularMode active --ce
 - **알림 누르기**: `simctl push`로 같은 `userInfo`를 담아 보내고, 배너 자리의 좌표를 누른다. 배너는 접근성 요소로 잡히지 않았다(iOS 27.2). 예약 목록은 기기 폴더의 `Library/UserNotifications/*/PendingNotifications.plist`에 있다.
 - **iPad에서 주의**: 창 모드에서는 홈 버튼을 눌러도 `app.state`가 4(앞에 있음)로 남는다. 앞 시험이 바꾼 창 크기와 위치도 다음 시험까지 남는다.
 - **기기 만들기**: iOS 27.2는 일반용과 특정 iPhone용 런타임이 따로 깔린다. `simctl create`에는 일반용(`iOS-27-2`)을 준다.
-
