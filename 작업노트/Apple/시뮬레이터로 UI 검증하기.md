@@ -6,9 +6,10 @@ area: Apple
 audience: ai
 status: active
 created: 2026-08-25
-updated: 2026-08-25
+updated: 2026-12-12
 projects:
   - "Fadeo(즉석카메라)"
+  - "탭탭"
 ---
 
 # 시뮬레이터로 UI 검증하기
@@ -113,6 +114,17 @@ cp "$C/Documents/export-check.png" /tmp/
 - 맥락: [Fadeo](../../%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/%EA%B0%9C%EC%9D%B8/%EC%A6%89%EC%84%9D%EC%B9%B4%EB%A9%94%EB%9D%BC/README.md)의 카메라 화면을 "카메라 본체"로 다시 만드는 작업. 레이아웃·배출 애니메이션·앨범을 눈으로 봐야 하는데 시뮬레이터에서 **첫 화면조차 권한 다이얼로그에 가려 안 보였다.**
 - 배운 것: 위 「핵심 정리」 전부. 특히 ① `simctl`에 탭이 없다 ② 권한 다이얼로그는 `erase`만 듣고 그 고착이 **오진을 만든다** ③ 답은 바깥 조종이 아니라 **앱 안의 DEBUG 데모 모드**.
 - 근거: `(로컬 경로)` 커밋 `de78e07`(`Sources/App/DemoMode.swift` 신설). 데모 모드 도입 전에는 배출 애니메이션·앨범·상세 화면을 한 번도 못 봤고, 도입 후 같은 세션에서 전부 확인하고 레이아웃 결함 네 개를 고쳤다.
+
+### 2026-12-12 — 앱 활성화 갱신과 Safari 왕복을 화면 조작 없이 확인한 것 (탭탭)
+
+- 맥락: 탭탭 002에서 「Safari에서 돌아오면 홈이 다시 읽는다」를 iOS 26.5 시뮬레이터로 확인했다. 화면을 누를 권한은 없었다.
+- 배운 것:
+  - Xcode 27.2에는 `Simulator.app`이 없고 시뮬레이터 화면은 Device Hub(`com.apple.dt.Devices`)에서 연다. 컴퓨터 조작 권한도 Device Hub로 요청한다.
+  - `xcrun simctl openurl <기기> "x-safari-https://…"`는 확인 창 없이 Safari를 연다. Safari가 앞에 있을 때 앱 스킴(`nbs://`)을 열면 「'앱 이름'에서 열겠습니까?」 시스템 창이 뜨고, 이 창은 Safari를 종료해도 닫히지 않는다. 기기를 껐다 켜야 사라진다.
+  - 활성화 갱신은 `simctl launch <기기> com.apple.Preferences`로 앱을 뒤로 보내고, App Group의 SQLite(`simctl get_app_container <기기> <번들> groups`)에 행을 넣은 뒤 `simctl launch`로 앱을 다시 앞으로 가져오면 볼 수 있다. 같은 프로세스인지는 로그의 시작 줄이 한 번뿐인지로 확인한다.
+  - 손으로 넣는 행은 모델의 옵셔널이 아닌 속성을 모두 채워야 한다. 빠지면 앱은 조용히 빈 목록을 보이고, 로그에만 `CoreData: error: Row (pk = 2) for entity 'ArticleItem' is missing mandatory text data for property 'userMemo'`가 남는다. 이 오류 시각으로 활성화 때 fetch가 돌았다는 것도 알 수 있었다.
+  - `Logger.debug`로 찍는 줄은 `log stream --level debug`여야 보인다.
+- 근거: 개발 레포 브랜치 `feat/설치한-날-첫-하이라이트`, 2026-12-12 iPhone 17 시뮬레이터 확인.
 
 ### 스크린샷을 찍기 전에 상태 표시줄을 고정한다
 

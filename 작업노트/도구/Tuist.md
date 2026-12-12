@@ -6,7 +6,7 @@ area: 도구
 audience: ai
 status: active
 created: 2026-09-01
-updated: 2026-09-05
+updated: 2026-12-12
 projects:
   - "WristNote"
   - "탭탭"
@@ -40,3 +40,12 @@ Xcode 프로젝트를 `Project.swift`로 생성하는 도구. 로컬엔 mise로 
 - 맥락: 탭탭에 GA4·Amplitude 계측 모듈(`AnalyticsKit`)을 붙이며 Tuist 매니페스트를 고쳤다.
 - 배운 것: 위 「핵심 정리」의 뒤 네 줄. 특히 모듈명 `Analytics`가 `FirebaseAnalytics`의 `Analytics` 클래스와 충돌하는 것과, `Tests` 타깃에 전용 스킴이 안 생기는 것.
 - 근거: `(로컬 경로)`, `Projects/AnalyticsKit/Project.swift`. 브랜치 `feat/analytics-ga4-amplitude`.
+
+### 2026-12-12 — Xcode 27.2에서 탭탭이 빌드되지 않던 것 (탭탭)
+
+- 맥락: 탭탭 002 구현 중 Xcode 27.2(27B52, Swift 6.4.2)로 처음 빌드했다.
+- 배운 것:
+  - 10월에 만든 생성물로는 매크로 패키지가 `The macOS deployment target 'MACOSX_DEPLOYMENT_TARGET' is set to 11.0, but the range of supported deployment target versions is 12.0 to 27.2.x`로 실패한다. `tuist install && tuist generate --no-open`을 다시 하면 Tuist 4.202.5가 12.0으로 만들어 풀린다. 레포 수정은 필요 없다.
+  - TCA 1.25.5는 `NavigationStack+Observation.swift:149`에서 `cannot form key path to main actor-isolated subscript`로 컴파일이 깨진다. 1.26.2로 올리면 컴파일은 되지만 swift-sharing 2.7.4가 링크에서 `Shared.__generation`의 `SwiftUI.State<Int>` 초기화 심볼을 못 찾는다. 파생 데이터를 지워도 같다. swift-sharing 2.10.1, swift-dependencies 1.17.2, swift-perception 2.0.12까지 올리면 통과한다.
+  - 특정 패키지만 올릴 때는 `swift package --package-path Tuist update <패키지>`로 `Tuist/Package.resolved`를 바꾸고 `tuist install`을 다시 한다. 의존 패키지가 따라 올라가지 않으니 링크 오류가 나면 같은 계열 패키지를 함께 지정한다.
+- 근거: 개발 레포 커밋 `08d6603d`, 2026-12-12 `AnalyticsKit` 테스트 18개 통과.
