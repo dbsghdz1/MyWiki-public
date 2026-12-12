@@ -153,3 +153,12 @@ xcrun simctl status_bar "$D" override   --time "9:41" --cellularMode active --ce
 - `xcrun simctl help launch` — **`SIMCTL_CHILD_` 규약의 1차 출처.** *"If you want to set environment variables in the resulting environment, set them in the calling environment with a SIMCTL_CHILD_ prefix."* (2026-08-25 로컬 확인)
 - `xcrun simctl help` — 하위 명령 전체 목록. **tap·swipe·shake가 없다는 것이 여기서 확정된다** (2026-08-25 로컬 확인). 대신 알아둘 만한 것: `status_bar`(상태 표시줄 덮어쓰기) · `push`(가짜 푸시 전송) · `addmedia`(사진 라이브러리에 넣기) · `get_app_container`(컨테이너 경로)
 - [Running your app on simulated or physical devices](https://developer.apple.com/documentation/xcode/running-your-app-in-simulator-or-on-a-device) — Apple 공식 개요. **`SIMCTL_CHILD_` 언급은 이 페이지에 없다**(2026-08-25 WebFetch로 확인) — 그 규약은 `simctl help`에만 있다
+
+### 2026-12-12: 사람 손과 같은 터치를 만들고 알림을 누르는 법 (탭탭)
+- **두 손가락 확대**: `XCUIElement.pinch`는 두 손가락을 같은 순간에 뗀다. 사람 손은 30~200ms 어긋나고, Safari는 그때 `touchend`를 두 번 보낸다. 어긋나게 떼려면 비공개 클래스 `XCPointerEventPath`(`initForTouchAtPoint:offset:`, `moveToPoint:atOffset:`, `liftUpAtOffset:`)와 `XCSynthesizedEventRecord`로 손가락마다 떼는 시각을 준다. 시험 타깃의 `.m` 파일에서 `NSClassFromString`으로 쓴다.
+- **손가락 두 번 탭**: 위 방법과 `doubleTap()` 모두 웹 페이지에는 터치가 한 번만 간다. Device Hub 창을 실제로 두 번 클릭하면 두 번 간다(간격 3~150ms).
+- **다른 프로세스의 쓰기**: UI 시험 코드에서 App Group의 저장소 파일을 직접 열어 쓰면 확장이 쓴 것과 같은 상황이 된다. 경로는 `TEST_RUNNER_DB` 환경 변수로 넘긴다.
+- **알림 누르기**: `simctl push`로 같은 `userInfo`를 담아 보내고, 배너 자리의 좌표를 누른다. 배너는 접근성 요소로 잡히지 않았다(iOS 27.2). 예약 목록은 기기 폴더의 `Library/UserNotifications/*/PendingNotifications.plist`에 있다.
+- **iPad에서 주의**: 창 모드에서는 홈 버튼을 눌러도 `app.state`가 4(앞에 있음)로 남는다. 앞 시험이 바꾼 창 크기와 위치도 다음 시험까지 남는다.
+- **기기 만들기**: iOS 27.2는 일반용과 특정 iPhone용 런타임이 따로 깔린다. `simctl create`에는 일반용(`iOS-27-2`)을 준다.
+
