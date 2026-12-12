@@ -123,7 +123,9 @@ cp "$C/Documents/export-check.png" /tmp/
   - `xcrun simctl openurl <기기> "x-safari-https://…"`는 확인 창 없이 Safari를 연다. Safari가 앞에 있을 때 앱 스킴(`nbs://`)을 열면 「'앱 이름'에서 열겠습니까?」 시스템 창이 뜨고, 이 창은 Safari를 종료해도 닫히지 않는다. 기기를 껐다 켜야 사라진다.
   - 활성화 갱신은 `simctl launch <기기> com.apple.Preferences`로 앱을 뒤로 보내고, App Group의 SQLite(`simctl get_app_container <기기> <번들> groups`)에 행을 넣은 뒤 `simctl launch`로 앱을 다시 앞으로 가져오면 볼 수 있다. 같은 프로세스인지는 로그의 시작 줄이 한 번뿐인지로 확인한다.
   - 손으로 넣는 행은 모델의 옵셔널이 아닌 속성을 모두 채워야 한다. 빠지면 앱은 조용히 빈 목록을 보이고, 로그에만 `CoreData: error: Row (pk = 2) for entity 'ArticleItem' is missing mandatory text data for property 'userMemo'`가 남는다. 이 오류 시각으로 활성화 때 fetch가 돌았다는 것도 알 수 있었다.
-  - `Logger.debug`로 찍는 줄은 `log stream --level debug`여야 보인다.
+  - `Logger.debug`로 찍는 줄은 `log stream --level debug`여야 보인다. `log show`에는 남지 않는다.
+  - Device Hub의 `app_*` 조작으로 화면을 누를 수 있다. 한국어 입력은 네모로 깨지므로 설정 앱 검색 대신 목록을 눌러 들어간다. 스크롤 관성이 커서 누르기 전에 새로 캡처한다. 시스템 확인 창의 버튼은 접근성 요소로 잡히지 않고 Return 키가 기본 버튼(열기)을 누른다. 더블클릭 한 번이 웹페이지의 `touchend` 두 번으로 들어가 탭탭 더블탭이 동작했다.
+  - iOS 26.5 시뮬레이터에서 Safari 확장 켜기: 설정 > 앱 > Safari > 확장 프로그램 > 확장 이름 > 「확장 프로그램 허용」, 그 아래 「모든 웹사이트」를 「허용」. 이 화면에 확장 매니페스트 오류(예: 아이콘 파일 없음)가 빨간 줄로 나온다.
 - 근거: 개발 레포 브랜치 `feat/설치한-날-첫-하이라이트`, 2026-12-12 iPhone 17 시뮬레이터 확인.
 
 ### 스크린샷을 찍기 전에 상태 표시줄을 고정한다
