@@ -128,6 +128,16 @@ cp "$C/Documents/export-check.png" /tmp/
   - iOS 26.5 시뮬레이터에서 Safari 확장 켜기: 설정 > 앱 > Safari > 확장 프로그램 > 확장 이름 > 「확장 프로그램 허용」, 그 아래 「모든 웹사이트」를 「허용」. 이 화면에 확장 매니페스트 오류(예: 아이콘 파일 없음)가 빨간 줄로 나온다.
 - 근거: 개발 레포 브랜치 `feat/설치한-날-첫-하이라이트`, 2026-12-12 iPhone 17 시뮬레이터 확인.
 
+### 2026-12-12 — 앱을 지웠다 깔면 Safari 확장은 어떻게 되나 (탭탭)
+
+- 맥락: 탭탭의 첫 하이라이트 카드가 다시 설치한 사람에게도 보이게 하면서 iOS 26.5 시뮬레이터에서 확인했다. 실기기는 확인하지 않았다.
+- 배운 것:
+  - 앱을 지웠다 깔아도 Safari 확장은 켜진 채였고, 확장의 `browser.storage.local`과 페이지 `localStorage`도 남았다. 확장 데이터가 앱이 아니라 Safari 컨테이너(`Library/WebKit/com.apple.mobilesafari/WebExtensions`)에 있기 때문이다. App Group은 앱과 함께 지워진다. 「설치마다 한 번」은 JS 저장소가 아니라 App Group에 기록한다.
+  - 설치 직후 Safari를 처음 켠 페이지에서는 content script가 바로 보낸 `runtime.sendMessage`가 실패하고 0.3초 뒤의 메시지는 성공했다. 초기화 때 보내는 신호는 실패하면 다시 보낸다.
+  - 확장 메시지가 거의 동시에 오면 App Group `UserDefaults` 배열의 읽고 쓰기가 겹칠 수 있다. 잠금을 둔다.
+  - `UIPasteboard.general.string`은 다른 앱이 복사한 내용이 있으면 iOS가 허용 창을 띄운다. `detectedPatterns(for: [\.probableWebURL])`는 창 없이 링크인지 알려 준다.
+  - `simctl spawn <기기> defaults write <번들 ID>`는 앱 컨테이너가 아닌 곳에 쓰이고 앱을 지워도 남는다. 앱 설정을 바꾸려면 컨테이너의 `Library/Preferences/<번들 ID>` 경로를 준다.
+
 ### 스크린샷을 찍기 전에 상태 표시줄을 고정한다
 
 `simctl status_bar`로 시각·통신사·배터리를 덮어쓸 수 있다. 스토어 스크린샷에 실제 시각과 반쯤 닳은 배터리가 찍히는 걸 막는다.
