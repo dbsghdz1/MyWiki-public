@@ -6,7 +6,7 @@ area: AppStore
 audience: ai
 status: active
 created: 2026-09-06
-updated: 2026-09-16
+updated: 2026-12-13
 projects:
   - "탭탭"
 ---
@@ -73,3 +73,16 @@ projects:
   - 항목 없이 ④를 보내면 409 `ENTITY_ERROR.RELATIONSHIP.REQUIRED` "must have an approved appStoreVersions … or an appStoreVersions must be included" — 순서를 지키면 안 본다.
   - 부수: 스킬 `asc`는 키 경로를 `ASC_KEY_PATH`로 읽는데 탭탭 `.env`는 fastlane 관례인 `ASC_KEY_FILEPATH`라 "Cannot read key file"이 났다. `asc.swift`가 둘 다 읽도록 고쳤다.
 - 근거: 새 제출 `7cf753e8-5a4f-4d2b-a6a9-b7f1ecdf9a2d`(submittedDate 2026-09-16T08:43:44Z) · 옛 제출 `4d37df45-…` `COMPLETE` · `asc state 6795730513` = WAITING_FOR_REVIEW · 심사 이력 09-16 행.
+
+### 2026-12-13: 빌드를 올려도 팀원에게 TestFlight 알림이 안 가게 하기 (탭탭 iOS)
+
+- 상황: 혼자 개발하는데 내부 그룹이 자동 배포라 올리는 빌드마다 그룹 전원에게 배포됐다. 본인만 받게 바꿨다.
+- 배운 것:
+  - 내부 그룹의 자동 배포는 `hasAccessToAllBuilds`다. 그룹을 만들 때(`BetaGroupCreateRequest`)만 있고 고칠 때(`BetaGroupUpdateRequest`)는 없다. 이미 만든 그룹은 API로 끌 수 없다. ASC 화면에서 되는지는 확인하지 않았다.
+  - `buildBetaDetails`의 `autoNotifyEnabled`는 Apple 문서에서 외부 그룹용으로 설명한다. 내부 테스터 알림을 막는 데 쓰지 않는다.
+  - 그룹에서만 빼려면 `DELETE /v1/betaGroups/{id}/relationships/betaTesters`에 `{"data":[{"type":"betaTesters","id":"…"}]}`를 보낸다(204). `DELETE /v1/betaTesters/{id}`는 테스터 자체를 지우는 다른 요청이다. 스킬의 `asc delete`는 본문을 못 보내서 본문 인자를 더한 사본을 만들어 썼다.
+  - 빌드를 몇 명이 받는지는 `GET /v1/builds/{id}/metrics/betaBuildUsages`의 `inviteCount`로 본다. 빼기 전 빌드는 6, 뺀 뒤 빌드는 2였다.
+  - `asc builds`나 `filter[version]=8`만으로 찾으면 예전 마케팅 버전의 같은 빌드 번호가 잡힌다. `filter[preReleaseVersion.version]=1.3.0`을 같이 건다.
+  - 업로드 레인의 Discord 알림을 한 번만 끌 때는 `DISCORD_WEBHOOK_URL=file:///dev/null`을 앞에 붙인다. fastlane은 `.env`를 `Dotenv.load`로 읽어 이미 있는 환경 변수를 덮지 않는다. 이번에는 altool ERROR로 레인이 먼저 멈춰서 실제로 시험되지는 않았다.
+- 미확인: 그룹에서 뺄 때 테스터에게 메일이 가는지, 뺀 사람 기기에 깔린 빌드가 언제까지 열리는지.
+- 근거: 탭탭 1.3.0 (8) `612ccf24-df18-4329-b444-8cd6ddcee15a`, 탭탭 2026-12-13 기록.
