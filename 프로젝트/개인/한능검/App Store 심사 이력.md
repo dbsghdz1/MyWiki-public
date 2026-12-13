@@ -338,3 +338,15 @@ Play Console에서 본 상태다. Alpha 트랙에는 시험판 2.3.7(21)이 11�
 - 지뢰 2: `fastlane ios release`가 altool의 `CDUploaderStateInfoResumeFilePath` 로그 때문에 또 실패로 끝났다(2.4.0과 같음). 실제 업로드는 성공이라 빌드가 VALID가 되기를 기다렸다가 `fastlane ios submit`으로 이었다.
 - 지뢰 3: Play Console에서 `setInputFiles`로 올린 뒤 「임시보관함에 저장」 전에 Aside 탭이 닫혀 번들이 임시 버전에서 빠졌다. 라이브러리에는 남아 있어 「라이브러리에서 추가」로 23을 붙였다. 업로드, 출시 노트, 저장을 한 스크립트에서 끝내야 한다.
 - 지뢰 4: `tools/android-sign-release.sh`는 Claude Code의 `!`로 돌리면 비밀번호를 묻지 못하고 끝난다. 홍이 별도 터미널에서 실행한다.
+
+## 2.5.0 (iOS 23, Android 24): 2026-12-13 리디자인과 스플래시
+
+홍의 「시안도 적용해야지, 앱에 적용해」, 스플래시 「G로가자」, 스크린샷 「새로 찍어」, 제출 확인 「응 그렇게 해줘」에 따랐다. 홈, 문항, 결과, 온보딩을 Revolut 참고 시안 구조로 바꾸고, 첨성대와 별 스플래시(네이티브 정지 이미지와 같은 그림의 웹 오버레이)를 넣었다.
+
+- iOS: 02:27 KST에 2.4.2 심사를 `asc cancel-review`로 취소(`DEVELOPER_REJECTED`)하고 같은 버전 레코드를 2.5.0으로 바꿔 냈다. 02:36 `WAITING_FOR_REVIEW`, 빌드 23 연결, 승인 뒤 자동 출시. 근거: `asc state`, `web/fastlane/submit-2.5.0.log`의 「Successfully submitted the app for review!」.
+- 스크린샷: 네 세트(iPhone, iPad, 한국어, 영어)를 7장씩 새 화면으로 교체했다. `asc screenshots`로 세트마다 7장, 중복 없음을 확인했다. 이번에는 이중 업로드가 나지 않았다.
+- 2.4.2는 iOS에서 출시되지 않았다. 강의 시작 시점 변경은 2.5.0에 같이 들어 있다.
+- 업로드 lane은 이번에도 altool의 `CDUploaderStateInfoResumeFilePath` 오탐으로 실패 처리됐다. 3분 뒤 빌드 23이 `VALID`가 되어 `fastlane ios submit`으로 이어 냈다.
+- Android: 홍이 `tools/android-sign-release.sh`로 서명한 번들 24 (2.5.0)을 Aside REPL로 올리고, 휴대전화 스크린샷 3장을 새 7장(1080x1920)으로 바꿔 03:10쯤 게시 개요의 변경 2개(프로덕션 24 (2.5.0) 전체 출시, 휴대전화 스크린샷 변경)를 검토에 보냈다. 근거: 게시 개요의 「검토 중인 변경사항」. 2.4.2(23)는 12월 12일 18:50에 이미 게시돼 있었다. 콘솔 조작 방법은 `store/google-play/README.md`에 적었다.
+- 지뢰: Android 다크 스플래시 폴더를 `drawable-night-land-hdpi`로 만들면 `Invalid resource directory name`으로 리소스 병합이 실패한다. 한정자 순서는 방향 다음에 night다(`drawable-land-night-hdpi`). `web/scripts/splash.sh`에 반영했다.
+- 검증: 시뮬레이터에서 Maestro `flow.yaml` 138단계, `pass.yaml`, `unlock.yaml` 통과. Android 기기와 실제 iPhone에서는 실행해 보지 않았다.
