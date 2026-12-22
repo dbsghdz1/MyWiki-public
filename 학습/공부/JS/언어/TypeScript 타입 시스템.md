@@ -4,7 +4,7 @@ area: JS
 audience: me
 status: active
 created: 2026-08-18
-updated: 2026-12-09
+updated: 2026-12-22
 aliases: [타입 소거, type erasure, 컴파일 타임 런타임, 판별 유니온, discriminated union, Record, 리터럴 넓어짐]
 projects:
   - "MyCryptoDiary"
@@ -113,6 +113,13 @@ import type { UpbitTicker } from './types';
 - 배운 것: 위 핵심 정리 전체. 특히 `tsc`로 실제 컴파일해 `.ts` → `.js`를 나란히 놓고 타입이 사라지는 걸 눈으로 확인한 것이 결정적이었다.
 - 파생: 외부 API 응답 타입을 **두 겹으로 두는 이유**도 여기서 나온다. 1겹 `UpbitTicker`는 업비트가 준 모양 그대로(snake_case) — 여기서 camelCase로 바꿔 적으면 `JSON.parse` 결과와 키가 안 맞아 값이 `undefined`가 된다. Swift `CodingKeys`가 해주던 매핑을 TS에선 **변환 함수를 손으로 써서** 2겹(camelCase, 우리 모델)으로 옮긴다. 타입 표기는 매핑을 해주지 않는다.
 - 근거: 커밋 `c761e7a`, `src/shared/api/upbit/{types,client}.ts`
+
+### 2026-12-10~22 — 짐작한 타입과 Props interface, interface와 type
+- `PortfolioPage`의 `rows`는 `map`이 돌려주는 객체로 TypeScript가 짐작한 이름 없는 타입이다(WebStorm 힌트). 다른 파일의 컴포넌트는 그걸 볼 수 없어 `interface HoldingRow`로 받을 모양을 직접 적는다. 넘길 때 모양으로 비교하므로 `buyAmount` 같은 남는 칸은 상관없다.
+- 홍이 `sumRealizedPnl(orders: orders)`라고 써서 타입 자리에 테이블 객체(값)가 들어갔다. 타입 자리에는 `WithRealizedPnl[]`.
+- Drizzle 행 타입은 스키마에서 나온다: `numeric`은 문자열, `bigint({ mode: 'bigint' })`는 `bigint`, `.notNull()`이 없으면 `| null`, `pgEnum`은 `'BUY' | 'SELL'`.
+- Orca(`stablyai/orca`)는 `.oxlintrc.json`의 `typescript/consistent-type-definitions: ["error", "type"]`로 `type`을 강제하고, `Pick`, `Omit`, `&`로 Props를 조합한다. `interface`의 장점은 `extends`가 교차보다 빠르고 읽기 쉬움, 선언 병합, 에러에 이름이 보임. 홍 결정: 이 프로젝트는 `interface` 유지(12-22).
+- 근거: `src/_pages/portfolio/ui/HoldingTable.tsx` (PR #111), `src/entities/order/model/sumRealizedPnl.ts`
 
 ## 참고 자료
 

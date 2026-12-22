@@ -4,7 +4,7 @@ area: JS
 audience: me
 status: active
 created: 2026-08-16
-updated: 2026-11-28
+updated: 2026-12-22
 aliases: [FSD, 피처 슬라이스 디자인]
 projects:
   - "MyCryptoDiary"
@@ -100,6 +100,14 @@ projects:
   - **내리는 타이밍**이 핵심이다. 계획서의 "애매하면 widget에 통째로, 재사용이 실제로 생길 때 내린다"대로, 첫 위젯을 만들 땐 위젯 안에 두고 두 번째 소비자가 나타난 시점에 내렸다. 미리 내렸으면 조기 추상화였다.
   - 세그먼트 선택: 외부와 통신하니 `api`, 타입·순수 계산은 `model`, 상수는 `config`. `widgets/market-board/config/coins.ts`(어떤 코인을 보여줄지)가 config의 예.
 - 근거: 커밋 `1fa0732`, `src/entities/coin/api/getCoins.ts`
+
+### 2026-12-10 — 서버 전용 함수와 index.ts, lib와 model의 자리
+- `getOrders`(DB 조회)를 `entities/order/index.ts`에 공개하자 빌드가 깨졌다. 브라우저 컴포넌트 `SellForm`, `BuyForm`이 `calculateFee`를 같은 `index.ts`에서 가져오는데, `index.ts`를 부르면 적힌 것이 모두 따라와 DB 코드가 브라우저 번들로 들어갔다. `getOrders.ts` 1번째 줄 `import 'server-only'`가 이를 잡아 멈췄다. 그전에 홍은 `'server-only';`를 import 없이 써서 아무 일도 안 하는 문자열이 됐었다.
+- 해결: 쓰는 곳이 내 자산 하나라 `src/_pages/portfolio/api/getOrders.ts`로 옮겼다. 「두 번째로 쓰는 곳이 생길 때 내린다」.
+- 계산 함수가 스스로 DB를 부르면 테스트를 못 쓰고, 같은 쿼리가 두 번 나가고, `entities`가 `_pages`를 부르는 계층 위반이 된다. 그래서 가져오기(`api`)와 계산(`model`)을 나누고 페이지가 이어 붙인다.
+- 자리 고르기: 도메인 계산은 `model`, 이 슬라이스만 쓰는 화면 보조(`profitColor`, `findKoreanName`)는 슬라이스 `lib`, 도메인과 무관하고 여럿이 쓰면 `shared/lib`.
+- `shared/lib`에 `index.ts`를 만들어 세그먼트 진입점으로 가져오게 바꿨다(CodeRabbit 지적, PR #109). 슬라이스 안에서는 상대 경로를 쓴다(steiger는 못 잡음).
+- 근거: PR #105, #106, #109, #111, 커밋 `fd606b8`, `67b9f0c`
 
 ## 참고 자료
 

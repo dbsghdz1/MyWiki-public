@@ -9,7 +9,7 @@ aliases:
   - CoinPilot
   - SeedRun
 created: 2026-07-18
-updated: 2026-12-10
+updated: 2026-12-22
 slack_channel: 20-개인-my-crypto-diary
 repos:
   - "github.com/dbsghdz1/MyCryptoDiary"
@@ -74,7 +74,7 @@ related_wiki:
 
 ## 에이전트 작업 규칙
 
-2026-10-17 Claude 메모리 이관(원 기록 2026-08-06, 2026-08-21). 학습 모드와 커밋 규칙의 정본은 레포 `CLAUDE.md`와 `AGENTS.md`이고, 홍과 일하는 일반 방식은 운영 영역의 「에이전트와 일하는 법」에 있다. 여기에는 홍의 수준에 대한 관찰과 디자인 시안 위치만 둔다. 수준 관찰은 2026-08-06 기준이라 지금은 달라졌을 수 있다.
+2026-10-17 Claude 메모리 이관(원 기록 2026-08-06, 2026-08-21). 학습 모드와 커밋 규칙의 정본은 레포 `CLAUDE.md`와 `AGENTS.md`이고, 홍과 일하는 일반 방식은 볼트 루트의 「AI와 일하는 법」에 있다. 여기에는 홍의 수준에 대한 관찰과 디자인 시안 위치만 둔다. 수준 관찰은 2026-08-06 기준이라 지금은 달라졌을 수 있다.
 
 - **TS와 로직, 데이터 모델링은 빠르게 익힌다.** Day 2 후반에는 데이터에 색을 넣는 대신 `value.startsWith('-')`로 색을 유도하는 식으로 더 나은 패턴을 스스로 만들었다.
 - **약점은 CSS 레이아웃과 공간 구조다.** 「박스 나누기, 소유권(크기, 여백, 정렬을 누가 책임지나), 수치」 세 단계로 이끌면 잘한다. 홍도 약점을 알고 「따로 공부해야 하나」 고민했고, Flexbox Froggy와 Josh Comeau의 flexbox 가이드와 MDN 박스 모델을 추천했다. 매 세션 시작에 레이아웃 카타 10분(기존 UI를 백지에서 다시 쓰기)을 하기로 했지만 실행된 기록은 없다([학습 계획](%ED%95%99%EC%8A%B5%20%EA%B3%84%ED%9A%8D%202026-08-28.md)).
@@ -223,6 +223,9 @@ iOS에서 TypeScript·React로 옮겨가며 만드는 **주력 프로젝트**다
 
 ## 배운 것
 
+- [고차함수와 배열 메서드](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/%EC%96%B8%EC%96%B4/%EA%B3%A0%EC%B0%A8%ED%95%A8%EC%88%98%EC%99%80%20%EB%B0%B0%EC%97%B4%20%EB%A9%94%EC%84%9C%EB%93%9C.md): `reduce` 시작값을 콜백 괄호 안에 넣어 매번 `0n`이 나왔다. `reduce(함수, 시작값)` 모양과 `?? 0n` (`39ee867`, 2026-12-10)
+- [Feature-Sliced Design](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/React/Feature-Sliced%20Design.md): 서버 전용 `getOrders`를 `index.ts`에 공개하자 브라우저 폼이 함께 끌어가 `server-only`에 걸렸다. 쓰는 곳 슬라이스로 옮김 (PR #105, 2026-12-10)
+- [TypeScript 타입 시스템](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/%EC%96%B8%EC%96%B4/TypeScript%20%ED%83%80%EC%9E%85%20%EC%8B%9C%EC%8A%A4%ED%85%9C.md): 짐작한 `rows` 타입과 컴포넌트가 직접 적는 Props interface, Orca의 `type` 강제 규칙 (PR #111, 2026-12-22)
 - [TypeScript 타입 시스템](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/%EC%96%B8%EC%96%B4/TypeScript%20%ED%83%80%EC%9E%85%20%EC%8B%9C%EC%8A%A4%ED%85%9C.md): `JSON.parse`는 `any`라 `{}`도 `Ticker`로 통과한다. 홍이 먼저 의심해 zod로 문자열을 `Ticker | null`로 바꿨다 (`f02e3db`, 2026-12-09)
 - [React 컴포넌트와 JSX](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/React/React%20%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8%EC%99%80%20JSX.md): 컴포넌트 첫 인자는 props 객체 전체다. `TickerSeed(initial: TickerMap)`는 `Record`라 타입 검사가 못 잡았다 (`be85fc6`, 2026-12-09)
 - [JavaScript 기초 문법](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/%EC%96%B8%EC%96%B4/JavaScript%20%EA%B8%B0%EC%B4%88%20%EB%AC%B8%EB%B2%95.md): 함수 정의와 부르기의 구분, return 객체의 메서드, 준비할 때와 사건이 생길 때 두 시점 (`8484ba5`, `db56eca`, 2026-12-09)
