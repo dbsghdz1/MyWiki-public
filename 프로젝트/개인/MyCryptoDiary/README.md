@@ -9,7 +9,7 @@ aliases:
   - CoinPilot
   - SeedRun
 created: 2026-07-18
-updated: 2026-12-22
+updated: 2026-12-23
 slack_channel: 20-개인-my-crypto-diary
 repos:
   - "github.com/dbsghdz1/MyCryptoDiary"
@@ -223,6 +223,8 @@ iOS에서 TypeScript·React로 옮겨가며 만드는 **주력 프로젝트**다
 
 ## 배운 것
 
+- [Feature-Sliced Design](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/React/Feature-Sliced%20Design.md): 금액 계산이라도 무엇을 알아야 하는지로 계층이 갈린다. `ui`가 `model`을 import하는 이유 (`9a87f5f`, 2026-12-23)
+- [TypeScript 타입 시스템](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/%EC%96%B8%EC%96%B4/TypeScript%20%ED%83%80%EC%9E%85%20%EC%8B%9C%EC%8A%A4%ED%85%9C.md): 함수로 떼면 짐작하던 타입이 끊겨 매개변수 타입을 직접 적는다. 적은 반환 타입이 실제 값보다 좁으면 밖에서는 그 칸이 안 보인다 (`9a87f5f`, 2026-12-23)
 - [고차함수와 배열 메서드](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/%EC%96%B8%EC%96%B4/%EA%B3%A0%EC%B0%A8%ED%95%A8%EC%88%98%EC%99%80%20%EB%B0%B0%EC%97%B4%20%EB%A9%94%EC%84%9C%EB%93%9C.md): `reduce` 시작값을 콜백 괄호 안에 넣어 매번 `0n`이 나왔다. `reduce(함수, 시작값)` 모양과 `?? 0n` (`39ee867`, 2026-12-10)
 - [Feature-Sliced Design](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/React/Feature-Sliced%20Design.md): 서버 전용 `getOrders`를 `index.ts`에 공개하자 브라우저 폼이 함께 끌어가 `server-only`에 걸렸다. 쓰는 곳 슬라이스로 옮김 (PR #105, 2026-12-10)
 - [TypeScript 타입 시스템](../../../%ED%95%99%EC%8A%B5/%EA%B3%B5%EB%B6%80/JS/%EC%96%B8%EC%96%B4/TypeScript%20%ED%83%80%EC%9E%85%20%EC%8B%9C%EC%8A%A4%ED%85%9C.md): 짐작한 `rows` 타입과 컴포넌트가 직접 적는 Props interface, Orca의 `type` 강제 규칙 (PR #111, 2026-12-22)

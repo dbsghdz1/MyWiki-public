@@ -4,7 +4,7 @@ area: JS
 audience: me
 status: active
 created: 2026-08-18
-updated: 2026-12-22
+updated: 2026-12-23
 aliases: [타입 소거, type erasure, 컴파일 타임 런타임, 판별 유니온, discriminated union, Record, 리터럴 넓어짐]
 projects:
   - "MyCryptoDiary"
@@ -120,6 +120,12 @@ import type { UpbitTicker } from './types';
 - Drizzle 행 타입은 스키마에서 나온다: `numeric`은 문자열, `bigint({ mode: 'bigint' })`는 `bigint`, `.notNull()`이 없으면 `| null`, `pgEnum`은 `'BUY' | 'SELL'`.
 - Orca(`stablyai/orca`)는 `.oxlintrc.json`의 `typescript/consistent-type-definitions: ["error", "type"]`로 `type`을 강제하고, `Pick`, `Omit`, `&`로 Props를 조합한다. `interface`의 장점은 `extends`가 교차보다 빠르고 읽기 쉬움, 선언 병합, 에러에 이름이 보임. 홍 결정: 이 프로젝트는 `interface` 유지(12-22).
 - 근거: `src/_pages/portfolio/ui/HoldingTable.tsx` (PR #111), `src/entities/order/model/sumRealizedPnl.ts`
+
+### 2026-12-23: 함수로 떼면 짐작하던 타입이 끊긴다 (MyCryptoDiary)
+- 홍이 막힌 곳: `getHoldings`에 반환 타입이 안 적혀 있어 `toHoldingRows`의 `holdings` 매개변수 타입을 정할 수 없었다. 페이지 안에서는 TypeScript가 이어 줬지만 다른 파일의 함수로 떼면 들어오는 타입을 직접 적어야 한다. 넘길 변수의 타입을 WebStorm Type Info로 보고, 함수가 쓰는 칸(`market`, `quantity`, `avgBuyPrice`)만 적었다.
+- 반환 타입을 `HoldingRow[]`로 적었는데 `HoldingRow`에 `buyAmount`가 없어서 `summarizePortfolio`에 넘길 때 TS2322가 났다. 값에는 `buyAmount`가 들어 있지만 밖에서는 적힌 타입만 보인다. 전에는 짐작한 타입이라 보였다.
+- 타입만 검사하는 명령은 `npx tsc --noEmit`이고, 아무것도 안 나오면 통과다. ESLint와 Vitest는 이 검사를 대신하지 않는다.
+- 근거: PR #114, 커밋 `9a87f5f`
 
 ## 참고 자료
 

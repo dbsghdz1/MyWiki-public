@@ -4,7 +4,7 @@ area: JS
 audience: me
 status: active
 created: 2026-08-16
-updated: 2026-12-22
+updated: 2026-12-23
 aliases: [FSD, 피처 슬라이스 디자인]
 projects:
   - "MyCryptoDiary"
@@ -108,6 +108,14 @@ projects:
 - 자리 고르기: 도메인 계산은 `model`, 이 슬라이스만 쓰는 화면 보조(`profitColor`, `findKoreanName`)는 슬라이스 `lib`, 도메인과 무관하고 여럿이 쓰면 `shared/lib`.
 - `shared/lib`에 `index.ts`를 만들어 세그먼트 진입점으로 가져오게 바꿨다(CodeRabbit 지적, PR #109). 슬라이스 안에서는 상대 경로를 쓴다(steiger는 못 잡음).
 - 근거: PR #105, #106, #109, #111, 커밋 `fd606b8`, `67b9f0c`
+
+### 2026-12-23: 금액 계산의 자리와 ui, model의 방향
+- 홍의 질문: `toWonAmount`는 `shared`인데 이 금액 계산은 왜 `_pages` 안에 있나. 「금액 계산」은 세그먼트가 `model`이라는 것만 정하고, 계층은 함수가 무엇을 알아야 하는지로 정한다. 수량 × 가격만 알면 `shared/lib`(`toWonAmount`), 보유 하나를 알면 `entities/holding`(`calculateUnrealizedPnl`), 보유와 시세를 섞어 이 화면의 행을 만들면 `_pages/portfolio/model`(`toHoldingRows`).
+- `toHoldingRows`를 `entities/holding`에 두면 `entities/market`의 `toScaledPrice`를 불러야 해서 같은 계층 import 금지에 걸린다.
+- import는 상대를 알아야 한다는 뜻이다. 처음에는 `toHoldingRows.ts`가 `HoldingTable.tsx`의 `HoldingRow`를 가져와서, 표 파일을 지우면 계산까지 깨지는 구조였다. 타입을 계산 파일로 옮기니 표를 지워도 계산과 테스트가 남는다.
+- `steiger`는 `model`이 `ui`를 import하는 것도, 슬라이스 안에서 `@/`를 쓰는 것도 잡지 않았다. 눈으로 봐야 한다.
+- `@/entities/holding`을 부르는 테스트는 `getHoldings`의 `server-only`까지 불러와 멈춘다. 테스트 파일에 `vi.mock('server-only', () => ({}))`를 넣는다.
+- 근거: PR #114, 커밋 `9a87f5f`
 
 ## 참고 자료
 
