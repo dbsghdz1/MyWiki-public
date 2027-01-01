@@ -4,7 +4,7 @@ area: JS
 audience: me
 status: active
 created: 2026-12-03
-updated: 2026-12-09
+updated: 2027-01-02
 aliases: [render, commit, memo, React.memo, Profiler, 리렌더, useDeferredValue, Rules of Hooks]
 projects:
   - "MyCryptoDiary"
@@ -50,6 +50,16 @@ const MarketRow = memo(function MarketRow({ item, ticker }: MarketRowProps) {
 - Xcode의 Instruments(Time Profiler)와 같은 자리다.
 
 ## 기록
+
+### 2027-01-01: 버튼을 누르면 화면이 바뀌기까지 무슨 일이 일어날까
+
+- 처음 이해: 부모와 자식의 props를 비교해서 달라지면 렌더하고, 렌더는 DOM을 비교하는 과정이다.
+- 고친 것 1: 렌더를 일으키는 것은 state 변경이다. 자식은 props가 같아도 기본으로 같이 렌더되고, props 비교는 `memo`가 있을 때 한다.
+- 고친 것 2: 비교하는 것은 DOM이 아니라 이전 JSX 결과와 새 JSX 결과다. DOM은 커밋에서 바뀐다.
+- 전체 순서: 클릭 콜백이 태스크 큐를 거쳐 콜 스택에서 실행된다 → `setCount` → 렌더 → 커밋 → 콜 스택과 마이크로태스크가 비면 브라우저가 그린다. 브라우저 쪽은 [브라우저 렌더링과 DOM](../%EC%96%B8%EC%96%B4/%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80%20%EB%A0%8C%EB%8D%94%EB%A7%81%EA%B3%BC%20DOM.md).
+- 막힌 곳: 조건문 안의 `useState`를 건너뛰면 왜 다음 `useState`가 남의 값을 보나. React는 변수 이름을 모르고 불린 순서로 기억한다. 지난 렌더에서 넣은 값은 상자에 남아 있고, 초깃값은 첫 렌더에서만 쓴다. 그래서 한 줄을 건너뛰면 다음 호출이 앞 상자를 연다.
+- 짝 맞추기: 목록은 key로, 훅은 호출 순서로 이전 렌더의 것과 짝을 맞춘다. index를 key로 쓰면 정렬 뒤 state가 그 자리에 남아 다른 항목에 붙는다.
+- 출처: Claude 대화, 2027-01-01
 
 ### 2026-12-09: 시세를 React 밖 저장소로 옮기고 `useSyncExternalStore`로 구독했다 (#22)
 

@@ -4,7 +4,7 @@ area: JS
 audience: me
 status: active
 created: 2026-09-26
-updated: 2026-09-26
+updated: 2027-01-02
 aliases: [DOM, DOM 트리, CSSOM, 렌더 트리, 중요 렌더링 경로, critical rendering path]
 projects: []
 ---
@@ -29,6 +29,15 @@ DOM 트리는 **서버가 아니라 브라우저가** 만든다. 서버는 HTML 
 - 헷갈린 지점: SSR에서 "서버가 HTML을 만든다"는 건 **완성된 HTML 문자열**을 만든다는 뜻이지 DOM을 만든다는 뜻이 아니다 — DOM은 그 문자열을 받은 브라우저가 파싱해서 만든다 ([렌더링 방식과 SEO](../../%EA%B2%80%EC%83%89%EA%B3%BC%20%EC%9C%A0%EC%9E%85/%EB%A0%8C%EB%8D%94%EB%A7%81%20%EB%B0%A9%EC%8B%9D%EA%B3%BC%20SEO.md)).
 
 ## 기록
+
+### 2027-01-01: DOM을 바꾸면 화면도 바로 바뀔까
+
+- 알게 된 것: 아니다. DOM 값은 바로 바뀌지만 화면은 JS가 끝난 뒤에 그려진다. JS와 화면 그리기가 같은 메인 스레드를 쓰기 때문이다.
+- 확인하는 법: 콘솔에서 배경색을 바꾸고 바로 `while`로 3초를 붙잡으면, 배경은 3초 뒤에 바뀐다.
+- `<script>`는 언제 도나: HTML을 읽다가 일반 스크립트를 만나면 DOM 만들기를 멈추고 실행한다. `defer`를 붙인 외부 파일은 읽는 동안 받아 두고 DOM이 다 만들어진 뒤 실행한다.
+- 스스로 정리한 문장: HTML이 DOM을 만드는 게 아니라, 브라우저가 HTML을 읽어 DOM을, CSS를 읽어 CSSOM을 만든다.
+- React가 DOM을 바꾸는 쪽은 [React 렌더와 커밋](../React/React%20%EB%A0%8C%EB%8D%94%EC%99%80%20%EC%BB%A4%EB%B0%8B.md).
+- 출처: Claude 대화, 2027-01-01
 
 ### 2026-09-26 — "서버가 DOM을 만든다"고 생각했다
 - 처음 이해: HTML을 만들면 서버가 HTML·CSS·JS를 고려해 DOM 트리를 만들고, DOM은 웹사이트 구조를 나타낸다.
