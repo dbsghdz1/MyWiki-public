@@ -64,6 +64,11 @@ launch_approved: 2026-10-20
 
 - 로컬 레포 `(로컬 경로)`(2026-10-20 밤 `life-blog`에서 옮김), 원격은 GitHub private `dbsghdz1/girok`(2026-10-21 홍 승인 뒤 생성, 커밋 38개, 기본 브랜치 `main`). `site/`(Next.js 16 정적 export)와 `pipeline/`(Python 3.12)을 레포 하나에 두고, 진행 기록은 레포의 `docs/progress.md`, 에이전트 규칙은 `AGENTS.md`다. 서버용 deploy key와 fine-grained 토큰은 서버 설치 때 홍 승인을 받고 만든다.
 
+## 배운 것
+
+- [도메인 이름 확인 RDAP](../../../%EC%9E%91%EC%97%85%EB%85%B8%ED%8A%B8/%EB%8F%84%EA%B5%AC/%EB%8F%84%EB%A9%94%EC%9D%B8%20%EC%9D%B4%EB%A6%84%20%ED%99%95%EC%9D%B8%20RDAP.md)
+- [한국 지도 API 선택](../../../%EC%9E%91%EC%97%85%EB%85%B8%ED%8A%B8/%EB%8F%84%EA%B5%AC/%ED%95%9C%EA%B5%AD%20%EC%A7%80%EB%8F%84%20API%20%EC%84%A0%ED%83%9D.md)
+
 ## 이 작업공간에서 관리할 것
 
 - 콘텐츠 계약(frontmatter, 카테고리별 양식, JSON-LD)과 글쓰기 규칙서, 바꾼 이유

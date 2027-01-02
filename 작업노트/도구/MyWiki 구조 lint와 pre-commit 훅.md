@@ -6,7 +6,7 @@ area: 도구
 audience: ai
 status: active
 created: 2026-09-05
-updated: 2026-11-23
+updated: 2027-01-03
 projects: []
 ---
 
@@ -36,6 +36,7 @@ MyWiki 볼트에서 커밋이 막혔을 때 보는 문서. 2026-09-04 개편([LL
 | `본문·상태를 갱신할 때 ## 현재 카드를 먼저 추가할 것` | 프로젝트 README 본문을 고쳤는데 5줄 카드가 없음 | `# 제목` 바로 아래 `## 현재 카드`(단계·현재·다음 판정·지금 할 일·하지 않을 일) |
 | `staged 내용과 working tree가 달라 생성 검사를 보장할 수 없다` | index 대상 문서를 부분 stage했거나 Obsidian이 표를 재정렬해 둠. **다른 세션이 허브 변경을 stage·미커밋으로 들고 있을 때도 난다** | 그 파일을 통째로 `git add`. 남의 변경이면 아래 2026-09-20 기록의 별도 index 방식 |
 | `git diff --cached --check` 실패 | 새로 추가한 줄 끝 공백 | 공백 제거 |
+| 같은 실패인데 파일이 `.patch`나 `.diff`다(`trailing whitespace`, `space before tab in indent`) | 패치의 문맥 줄은 공백으로 시작하는 것이 형식이다. stage된 채 남으면 전체 커밋과 Obsidian Git 자동 백업도 막힌다 | 2027-01-03부터 `.gitattributes`의 `-whitespace`로 검사에서 뺀다 |
 
 - **private 마커는 한 줄에 마커만 있을 때만 지워진다**(2026-09-23 `publish.sh` 4b 수정). 본문에 백틱으로 인용한 `<!-- private:start -->` 예시도 예전엔 마커로 잡혀 **그 줄부터 문서 끝까지 공개판에서 사라졌다**. 지금은 한 줄 안의 start…end 쌍이 지워지지 않고 6e 게이트가 퍼블리시를 멈춘다 — 마커는 각각 단독 줄로(앞 공백·인용 `>`는 허용), 코드 펜스 안의 마커는 예시로 본다.
 - **퍼블리시는 작업 트리를 복사한다.** 다른 세션의 미커밋·미추적 노트까지 공개판에 실린다 — 내 커밋만 내보내려면 `git worktree add --detach <스크래치> HEAD` 뒤 그 안의 `scripts/publish.sh`를 돌린다(`VAULT`가 스크립트 위치 기준이라 worktree를 가리킨다). HEAD의 index가 남의 미커밋 frontmatter로 생성돼 있으면 preflight `--check`가 실패하므로 worktree 안에서 `build-index.py`를 먼저 돌린다.
